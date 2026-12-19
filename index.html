@@ -1826,7 +1826,7 @@ function parents(msg=''){
  const {used,max}=allowance(data);
  const rounds=[0,1,2,3,4,5,6,7,8,9,10,-1].map(n=>'<option value="'+n+'" '+(practiceLimit===n?'selected':'')+'>'+(n===0?'暂停练习':n<0?'不限次数':n+' 次 · '+n*questionsPerRound+' 题')+'</option>').join('');
  const options=[0,1,2,3,5,-1].map(n=>'<option value="'+n+'" '+(limit===n?'selected':'')+'>'+(n===0?'暂停兑换':n<0?'不限次数':n+' 次')+'</option>').join('');
- modal('家长设置',(msg?'<div class="won">'+msg+'</div>':'')+
+ modal('家长设置',actions(action('backup','存档迁移 · 导出与导入','mint'))+(msg?'<div class="won">'+msg+'</div>':'')+
   '<form id="prefs"><div class="practicePanel"><label>每日答题上限<select name="practiceLimit">'+rounds+'</select></label>'+
   (max&&max!==Infinity?'<progress max="'+max+'" value="'+used+'"></progress>':'')+
   sub('今天已答 '+used+' 题。每次 10 题，闯关和卡背共用。当天订正不重复计数，每天零点恢复。')+'</div>'+
@@ -1858,7 +1858,7 @@ function clearPanel(scope){
  $('reset').onsubmit=e=>{
   e.preventDefault();if(!verified)return;
   if(e.target.elements[0].value!==word){$('formError').textContent='请准确输入「'+word+'」';return}
-  data=clearData(data,scope);save();menu();parents(all?'已重置全部记录':'已清空可用积分')
+  if(all)try{localStorage.removeItem(previousSave)}catch{} data=clearData(data,scope);save();menu();parents(all?'已重置全部记录':'已清空可用积分')
  }
 }
 $('parent').onclick=gate;
@@ -1995,5 +1995,86 @@ function makeupPanel(msg=''){
  }).join('');
  modal('补签卡 · '+data.makeupCards+' 张',msg+sub('可用 '+data.balance+' 分 · 每 7 天限兑 1 张，计入每日兑换上限。')+actions(action('askMakeup',err||'30 分兑换 1 张','gold',!!err))+'<h3>选择漏签日期</h3>'+sub('可补过去 7 天，每天用 1 张。计入累计签到和连续签到成就，不补发积分，不改变每日领分进度。')+'<div class="makeDays">'+days+'</div>'+actions(action('calendar','返回签到')))
 }
+
+// Only a local file crosses origins. Never put a child's save in a link.
+const previousSave=saveKey+'-preimport';
+function checkBackup(raw){
+ const requireValid=ok=>{if(!ok)throw Error('invalid save')};
+ const file=JSON.parse(raw,(key,v)=>{
+  requireValid(!['__proto__','constructor','prototype'].includes(key));
+  if(typeof v==='string'&&!['name','wish','label'].includes(key))requireValid(!/[<>]/.test(v));
+  return v
+ });
+ requireValid(file.format===saveKey&&file.version===1);
+ const s=file.state, int=n=>Number.isSafeInteger(n)&&n>=0;
+ const dict=o=>o&&typeof o==='object'&&!Array.isArray(o);
+ const ids=(a,max)=>Array.isArray(a)&&a.every(i=>int(i)&&i<max);
+ const date=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)&&dayShift(d,0)===d;
+ const map=(o,fn)=>dict(o)&&Object.entries(o).every(([k,v])=>fn(k,v));
+ const stage=k=>/^(20|50|100)_[0-3]$/.test(k);
+ function round(r,end){
+  return dict(r)&&int(r.index)&&(end?r.index===10:r.index<10)&&['points','first','best','streak'].every(k=>int(r[k]))&&ids(r.awards,badges.length)&&Array.isArray(r.questions)&&r.questions.length===10&&r.questions.every(q=>Array.isArray(q.nums)&&[2,3].includes(q.nums.length)&&q.nums.every(Number.isSafeInteger)&&q.nums.slice(1).every(n=>n!==0)&&q.nums.reduce((a,b)=>a+b)===q.answer&&ids(q.options,101)&&q.options.includes(q.answer)&&ids(q.miss,101)&&(!q.attemptDay||date(q.attemptDay)))
+ }
+ requireValid(dict(s)&&ranges.includes(s.cap)&&ids([s.kind],4)&&['balance','total','solved','complete','first','best','energy','makeupCards'].every(k=>int(s[k])));
+ requireValid(map(s.runs,(k,v)=>stage(k)&&round(v,false))&&map(s.clears,(k,v)=>stage(k)&&int(v)));
+ requireValid(!s.last||(ranges.includes(s.last.cap)&&ids([s.last.kind],4)&&int(s.last.number)&&round(s.last.round,true)));
+ requireValid(ids(s.collection,24)&&ids(s.stamps,24)&&ids(s.awards,badges.length)&&ids([s.trail],4)&&Array.isArray(s.unlockedTrails));
+ requireValid([s.dates,s.madeUp].every(a=>Array.isArray(a)&&a.every(date))&&(!s.lastPurchase||date(s.lastPurchase)));
+ requireValid([s.usage,s.redemptions].every(o=>map(o,(k,v)=>date(k)&&int(v)))&&map(s.storyProgress,(k,v)=>ids([Number(k)],24)&&ids(v.miss,103)));
+ const p=s.settings;
+ requireValid(dict(p)&&typeof p.wish==='string'&&int(p.cost)&&[p.limit,p.practiceLimit].every(Number.isInteger));
+ requireValid(!s.profile||(typeof s.profile.name==='string'&&int(s.profile.age)&&ids([s.profile.avatar],4)));
+ requireValid(Array.isArray(s.log)&&s.log.every(l=>date(l.day)&&typeof l.label==='string'&&Number.isSafeInteger(l.change)));
+ requireValid(Array.isArray(s.tickets)&&s.tickets.every(t=>date(t.day)&&typeof t.name==='string'&&int(t.cost)&&(!t.used||date(t.used))));
+ return upgrade(s)
+}
+function saveSummary(s){
+ return sub(esc(s.profile?.name||'小宇航员')+' · 可用 '+s.balance+' 分 · 通关 '+s.complete+' 次<br>签到 '+s.dates.length+' 天 · 闪卡 '+s.collection.length+' 张 · 伙伴 '+earnedFriends(s).length+' 张')
+}
+function pack(s){return JSON.stringify({format:saveKey,version:1,state:s})}
+function backupPanel(message=''){
+ if(!verified)return;
+ let previous=false;
+ try{previous=!!localStorage.getItem(previousSave)}catch{}
+ modal('存档迁移',message+saveSummary(data)+actions(action('downloadSave','导出存档','gold'),action('loadSave','导入存档','mint'))+
+ '<input type="file" id="saveFile" hidden>'+sub('在原网址导出 JSON 文件，在新网址导入。文件包含个人档案和家长设置，请妥善保管。')+
+ (previous?actions(action('undoImport','恢复上次导入前的存档')):'')+actions(action('parents','返回家长设置')));
+ $('saveFile').onchange=async e=>{
+  const input=e.target,f=input.files[0];if(!f)return;
+  try{
+   if(f.size>5000000)throw Error();
+   const raw=await f.text();
+   if(input.isConnected&&verified)previewSave(raw)
+  }catch{if(input.isConnected)backupPanel(sub('读取失败，请选择游戏导出的存档。'))}
+ }
+}
+function previewSave(raw){
+ if(!verified)return;
+ let next;
+ try{next=checkBackup(raw)}catch{return backupPanel(sub('文件格式或内容有误，当前存档未改变。'))}
+ modal('确认恢复存档','<h3>当前进度</h3>'+saveSummary(data)+'<h3>将要恢复</h3>'+saveSummary(next)+sub('导入会替换当前进度和家长设置，不会合并。自动保留一次导入前的备份。')+actions(action('backup','取消'),'<button id="applySave" class="act gold">确认恢复</button>'));
+ $('applySave').onclick=()=>{
+  if(!verified)return;
+  try{
+   localStorage.setItem(previousSave,pack(data));
+   localStorage.setItem(saveKey,JSON.stringify(next))
+  }catch{return backupPanel(sub('浏览器无法保存，请检查可用空间。'))}
+  data=next;canSave=true;syncSound();menu();close();toast('存档已恢复')
+ }
+}
+$('contents').addEventListener('click',e=>{
+ if(!verified)return;
+ switch(e.target.closest('[data-act]')?.dataset.act){
+  case 'backup':backupPanel();break;
+  case 'loadSave':$('saveFile').click();break;
+  case 'undoImport':previewSave(localStorage.getItem(previousSave));break;
+  case 'downloadSave':{
+   const a=document.createElement('a');
+   a.href=URL.createObjectURL(new Blob([pack(data)],{type:'application/octet-stream'}));
+   a.download='太空口算-'+localDay()+'-'+Date.now()+'.json';
+   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);break
+  }
+ }
+});
 </script>
 </body></html>
