@@ -417,6 +417,7 @@ button:active:not(:disabled){filter:brightness(.92)}
 @media(min-width:720px) and (min-height:601px){.gallery.friends{grid-template-columns:repeat(5,1fr);max-width:none}}
 [data-act=friends]{margin:.5em auto}
 .makeDays{display:grid;grid-template-columns:1fr 1fr;gap:.55em;margin:1em auto}.makeDays .act{padding:.3em;font-size:.9em}#grant{display:flex;align-items:center;justify-content:center;gap:.4em}#grant button{white-space:nowrap}#grant input{max-width:45%}
+.drawStatus{display:flex;justify-content:center;gap:.5em;margin:.9em auto .2em;font-size:.86em}.drawStatus span{background:#eee1ff;color:#662795;border-radius:2em;padding:.35em .7em}.drawStatus span+span{background:#ffe7a1;color:#754307}
 #menu{--diam:min(22vw,29dvh);--letter:clamp(14px,min(2vw,2.85dvh),32px);font-size:var(--letter)}
 #menu.local{--diam:min(17vw,21dvh)}
 #menu.local h1{clip-path:none;width:100%;height:auto;top:13%;transform:translateY(-50%);font-size:1.8em;margin:0;color:var(--accent);letter-spacing:.05em;text-shadow:0 3px #0c1447,0 0 1em var(--accent)}
@@ -1070,10 +1071,22 @@ const groupOf=i=>Math.floor((i%12)/4);
 const tier=i=>i<12?0:[1,1,2,3][i%4];
 const rarity=['普通','稀有','史诗','传说'];
 const prices=[80,140,240,400],energyCost=[8,14,24,40],dust=[2,4,8,16];
-function drawCard(roll=Math.random()*100){
+function drawCard(roll=Math.random()*100,owned=[],forced=0){
  const level=roll<60?0:roll<85?1:roll<97?2:3;
- const pool=cards.map((_,i)=>i).filter(i=>tier(i)===level);
- return pool[int(0,pool.length-1)]
+ const pool=cards.map((_,i)=>i).filter(i=>tier(i)===(forced||level));
+ const fresh=(forced||level)>=2?pool.filter(i=>!owned.includes(i)):[];
+ const choices=fresh.length?fresh:pool;
+ return choices[int(0,choices.length-1)]
+}
+function countDraw(s,i){
+ s.purpleMiss=tier(i)===2?0:s.purpleMiss+1;
+ s.goldMiss=tier(i)===3?0:s.goldMiss+1
+}
+function guaranteed(s){
+ if(s.goldMiss>=49)return 3;
+ // Reserve the next draw for gold when both deadlines are two draws away.
+ if(s.purpleMiss>=19||(s.purpleMiss===18&&s.goldMiss===48))return 2;
+ return 0
 }
 const dailyGifts=[10,10,20,10,10,20,50];
 const price={box:60};
@@ -1097,6 +1110,14 @@ function upgrade(s){
  s.unlockedTrails??=sets.map((_,k)=>[0,1,2,3].every(j=>s.collection?.includes(k*4+j)));
  s.balance??=s.total;
  s.stamps??=[];s.collection??=[];s.trail??=0;s.dates??=[];s.log??=[];s.tickets??=[];
+ if(!Number.isSafeInteger(s.purpleMiss)||!Number.isSafeInteger(s.goldMiss)||s.purpleMiss<0||s.goldMiss<0){
+  s.purpleMiss=s.goldMiss=0;
+  for(const entry of [...s.log].reverse()){
+   if(!/^(盲盒|重复) · /.test(entry.label))continue;
+   const i=cards.findIndex(([name])=>entry.label.split(' · ')[1].split(' 能量')[0]===name);
+   if(i>=0)countDraw(s,i)
+  }
+ }
  s.settings??={blind:true,limit:3,wish:'',cost:300};
  s.settings.practiceLimit??=3;
  s.usage??={};
@@ -1154,18 +1175,20 @@ function redeem(s,type,id,day=localDay()){
   const item={name:s.settings.wish,day,cost};
   s.tickets.unshift(item);record(s,'心愿券 · '+item.name,-cost,day);return {item}
  }
- const index=type==='box'?drawCard():id;
+ const forced=type==='box'?guaranteed(s):0;
+ const index=type==='box'?drawCard(Math.random()*100,s.collection,forced):id;
+ if(type==='box')countDraw(s,index);
  if(s.collection.includes(index)){
   const amount=dust[tier(index)];
   s.energy+=amount;record(s,'重复 · '+cards[index][0]+' 能量 +'+amount,-cost,day);
-  return {index,amount,gained:[]}
+  return {index,amount,forced,gained:[]}
  }
  s.collection.push(index);
  const series=groupOf(index),newTrail=seriesCount(s,series)===8&&!s.unlockedTrails[series]?series+1:0;
  if(newTrail){s.trail=newTrail;s.unlockedTrails[series]=true}
  if(type==='energy')record(s,'能量 −'+cost+' · '+cards[index][0],0,day);
  else record(s,(type==='box'?'盲盒':'选卡')+' · '+cards[index][0],-cost,day);
- return {index,newTrail,gained:unlock(s)}
+ return {index,newTrail,forced,gained:unlock(s)}
 }
 function clearData(s,scope){
  if(scope==='wallet'){
@@ -1736,11 +1759,16 @@ function logs(){
  const html=data.log.map(l=>'<li><small>'+l.day.slice(5)+'</small><span>'+esc(l.label)+'</span><b class="'+(l.change>0?'plus':'')+'">'+(l.change>0?'+':'')+l.change+'</b></li>').join('');
  modal('积分明细',sub('可用 '+data.balance+' 分　·　累计获得 '+data.total+' 分')+'<ul class="records">'+(html||'还没有收支记录')+'</ul>'+sub('显示最近 40 笔记录')+actions(action('ledger','回到积分页')))
 }
+function drawStatus(){
+ if(!data.settings.blind||data.collection.length===cards.length)return '';
+ const purple=Math.max(1,20-data.purpleMiss),gold=Math.max(1,50-data.goldMiss);
+ return '<div class="drawStatus"><span>紫卡保底 · '+(purple===gold?purple-1:purple)+' 抽内</span><span>金卡保底 · '+gold+' 抽内</span></div>'
+}
 function rules(){
- return '<details class="drawRules"><summary>概率与规则</summary>'+rateTable()+sub('每盒 60 分，随机获得 1 张卡。同一稀有度内每张卡的概率相同。重复卡自动分解为能量，可用能量或积分自选未收藏的卡。')+'</details>'
+ return '<details class="drawRules"><summary>概率与规则</summary>'+rateTable()+sub('每盒 60 分。最多 20 抽出紫卡，50 抽出金卡，各自抽到后重新计数。若同抽到期，提前一抽发紫卡。紫、金各自集齐前不重复，集齐后同色重复卡分解为能量。普通、稀有可重复。自选不计抽数，伙伴成就卡不参与。')+'</details>'
 }
 function rateTable(){
- return '<div class="rates"><b>卡片</b><b>概率</b><b>重复得</b><b>自选兑换</b>'+rarity.map((r,i)=>'<strong>'+r+'</strong><span>'+[60,25,12,3][i]+'%</span><span>'+dust[i]+' 能量</span><span>'+prices[i]+' 分或 '+energyCost[i]+' 能量</span>').join('')+'</div>'
+ return '<div class="rates"><b>卡片</b><b>基础概率</b><b>重复得</b><b>自选兑换</b>'+rarity.map((r,i)=>'<strong>'+r+'</strong><span>'+[60,25,12,3][i]+'%</span><span>'+dust[i]+' 能量</span><span>'+prices[i]+' 分或 '+energyCost[i]+' 能量</span>').join('')+'</div>'
 }
 let gallery=0;
 function chooseTrail(i){
@@ -1756,7 +1784,7 @@ function shop(tab=0){
   const box=offer(data,'box');
   if(data.settings.blind)html+='<div class="shelf mystery"><div class="present">'+icon('gift')+'</div><h3>星际盲盒</h3>常规卡池随机抽 1 张<br>重复自动分解为能量'+action('ask:box',box.error||'60 分 · 换盲盒','gold',!!box.error)+'</div>';
   html+='<div class="shelf select"><div class="fan">'+[4,8,0].map(i=>cardFront(i)).join('')+'</div><h3>自选闪卡</h3>挑一张喜欢的卡<br>集齐一组，解锁火箭尾焰'+action('shop:1',left?'80 分起 · 去选卡':'已集齐 · 去看卡册','mint')+'</div></div>';
-  html+=rules();
+  html+=drawStatus()+rules();
   const limit=data.settings.limit;
   html+=sub(limit===0?'家长已暂停兑换':limit<0?'今天不限制兑换次数':'今日还可兑换 '+Math.max(0,limit-(data.redemptions[localDay()]||0))+' 次');
   if(!left)html+='<div class="won">全套收集完成！去卡册换上新尾焰吧。</div>'
@@ -1804,7 +1832,7 @@ function confirmOffer(type,id){
  if(error)return shop();
  const label=type==='box'?'星际盲盒':['card','energy'].includes(type)?cards[id][0]:data.settings.wish;
  let html=type==='box'?'<div class="present bob">'+icon('gift')+'</div>':['card','energy'].includes(type)?'<div class="sample">'+cardFront(id)+'</div>':'';
- html+='<h3>'+esc(label)+'</h3>'+((type==='box'?rules():'')+(type==='energy'?sub('花费 '+cost+' 能量 · 剩余 '+(data.energy-cost)+' 能量'):sub('花费 '+cost+' 积分　·　兑换后剩余 '+(data.balance-cost)+' 分')));
+ html+='<h3>'+esc(label)+'</h3>'+((type==='box'?drawStatus()+rules():'')+(type==='energy'?sub('花费 '+cost+' 能量 · 剩余 '+(data.energy-cost)+' 能量'):sub('花费 '+cost+' 积分　·　兑换后剩余 '+(data.balance-cost)+' 分')));
  html+=actions(action(['card','energy'].includes(type)?'card:'+id:type==='wish'?'shop:2':'shop','再想想'),action('buy:'+type+':'+id,'确认兑换','gold'));
  modal('确认兑换',html)
 }
@@ -1814,7 +1842,7 @@ function buy(type,id){
  save();sound(523,659,784,1047);
  if(result.item){modal('心愿券已放入卡包','<div class="coupon">'+esc(result.item.name)+'</div>'+sub('和家长约个时间，一起完成心愿吧！')+actions(action('shop:2','查看心愿券','gold')));return}
  if(type==='box'){
-  modal('太空快递到啦','<div class="present unwrap">'+icon('gift')+'</div>'+sub(result.amount?'重复卡已分解，获得 '+result.amount+' 能量':'卡片已放进卡册')+actions(action('open','拆开看看','gold')));
+  modal(result.forced?rarity[result.forced]+'保底到啦！':'太空快递到啦','<div class="present unwrap">'+icon('gift')+'</div>'+sub(result.amount?'重复卡已分解，获得 '+result.amount+' 能量':'卡片已放进卡册')+actions(action('open','拆开看看','gold')));
   $('contents').querySelector('[data-act=open]').onclick=()=>{showCard(result.index,result);sound(523,784,1047,1319)}
  }else showCard(result.index,result)
 }
