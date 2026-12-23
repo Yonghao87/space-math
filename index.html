@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#101840">
-<title>太空口算 · 星球闯关</title>
+<title>太空口算 2.0 · 星海远征</title>
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
 :root{--ink:#18224f;--cream:#fff9e7;--yellow:#ffdb53;--pad:clamp(12px,2.1vw,40px);--btn:clamp(40px,6dvh,68px);--size:min(21.2vw,26.2dvh);--gap:calc(.28 * var(--size));--label:clamp(16px,2.6dvh,30px);--font:"PingFang SC","Microsoft YaHei","Heiti SC",sans-serif}
 body{margin:0;overflow:hidden;background:#131747;color:var(--cream);font:800 18px var(--font)}
@@ -505,6 +505,91 @@ button:active:not(:disabled){filter:brightness(.92)}
 .simpleSky #menu:not(.local) h1{clip-path:none;height:auto;top:13%;transform:translateY(-50%);width:100%;font-size:1.8em;margin:0;color:#ffdf83}
 .simpleSky #answers .orb:before,.place.lostArt img{background:radial-gradient(circle at 32% 24%,#fff,#79dcca 30%,#17629e 73%);border-radius:50%}
 .place.lostArt img{color:transparent}
+#navRow,#guardBtn{position:absolute;display:flex;align-items:center;justify-content:center;z-index:1}
+#navRow{left:50%;top:75%;width:min(58vw,81dvh);translate:-50% -50%;justify-content:space-between}
+#navRow button,#guardBtn span{font-size:.78em;border-radius:3em;border:1px solid #91b1ea;background:linear-gradient(#344e91,#1c2863);padding:.43em .95em;color:white;box-shadow:0 3px #121844}
+#navRow button:last-child{color:#ffe481;border-color:#ecbd63}
+#mapCount{z-index:1}
+#guardBtn{right:5%;top:66%;translate:0 -50%;flex-flow:column;gap:0}
+#guardBtn span{border-color:#ffd563;font-size:.72em}
+#guardBtn img{width:4em;height:4em;object-fit:contain;margin-bottom:-.36em}
+.beast,.place.outer img{filter:url(#matte) drop-shadow(0 4px 4px #22124140)}
+.place.outer img{mask-image:radial-gradient(ellipse,black 65%,transparent 74%)}
+.fog img,.sealed img{opacity:.52;filter:url(#matte) grayscale(1)}
+.mastered:after{content:'';position:absolute;inset:-5%;border-radius:50%;border:3px solid gold;box-shadow:0 0 1em #ffcd53,inset 0 0 .7em #ffda72}
+#atlas{background:radial-gradient(ellipse at top,#3c438f,#0d1744);border-radius:1.2em;overflow:auto;height:min(48dvh,430px);overscroll-behavior:contain}
+#strip{height:100%;position:relative;min-height:290px;min-width:300px}
+#strip.large{width:180%;height:180%;font-size:1.3em}
+#strip svg{position:absolute;inset:0;width:100%;height:100%;stroke:lightblue;stroke-width:.55;stroke-dasharray:1 2}
+.mapNode{color:white;position:absolute;translate:-50% -50%;flex-direction:column;width:32%;height:42%;gap:0}
+.mapNode img{height:57%;max-width:100%;object-fit:contain;pointer-events:none}
+.mapNode small{color:#ffdf75;font-size:.76em}
+.keepsake{display:grid;grid-template-columns:repeat(4,1fr);align-items:center;background:#ffefbf;margin:.45em 0;padding:.4em;border-radius:.8em}
+.keepsake img{height:3.4em;display:block;margin:auto}
+.beastGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8em;margin-top:1em}
+.beastTile{min-width:0;background:radial-gradient(ellipse at top,#445ca7,#152054 80%);color:white;border-radius:1.3em;box-shadow:0 .2em #080f39;padding:1em .3em}
+.beastTile img{width:94%;aspect-ratio:1;object-fit:contain}
+.beastTile b,.beastTile small{display:block;font-size:.86em}
+.beastTile small{color:#ffe58f}
+.beastTile .act{margin:.85em auto .3em;font-size:.95em}
+.beastTile .act:disabled{background:#485785;color:#d4dbff;box-shadow:none;border-color:#94a4df}
+#guardian{display:none}
+.duel #guardian{position:absolute;top:28%;left:50%;translate:-50% -50%;display:flex;align-items:center;gap:1em;text-align:left;white-space:nowrap;font-size:clamp(14px,2.45dvh,26px)}
+#guardian img{height:21dvh;width:21dvh;object-fit:contain;animation:drift 3s infinite ease-in-out}
+#guardian strong{font-size:1.34em;color:#ffe684}
+#guardian progress{width:10em;height:1em;display:block;accent-color:#69ffe1;margin:.4em 0}
+#quiz.duel #question{top:47%;font-size:min(6.4vw,6.9dvh)}
+#quiz.duel #question.long{font-size:min(5.15vw,6.1dvh)}
+#quiz.duel #message{top:58%;font-size:clamp(13px,2.2dvh,24px)}
+#quiz.duel #answers{top:72%;--size:min(22vw,20dvh)}
+#quiz.duel #hint,#quiz.duel #combo{top:90%}
+.badgeTabs{display:grid;grid-template-columns:repeat(4,1fr);border-radius:1em}
+.badgeTabs .act{font-size:.8em;padding:0 .25em}
+.raceCup{height:5em}
+#raceSettings{display:flex;gap:.5em;margin:1em auto;justify-content:center}
+#modal #raceSettings select{max-width:33%;width:auto;padding:.46em .2em}
+.racePanel{position:absolute;inset:15% 5% 6%;margin:auto;max-width:860px;display:flex;flex-direction:column;align-items:center;justify-content:space-around;font-size:clamp(15px,2.6dvh,26px)}
+.raceHeader{width:88%;display:flex;justify-content:space-between;color:#ffde76;font-size:1.15em}
+.lane{width:88%;height:9dvh;border-bottom:2px dashed #76bcd9;position:relative}
+#runner{width:10%;height:100%;position:absolute;display:grid;place-items:center}
+.jet canvas{width:100%;max-height:9dvh;object-fit:contain;rotate:90deg}
+.rock:before{content:'';width:min(8vw,8dvh);aspect-ratio:1;border-radius:45% 55% 53% 48%;background:radial-gradient(circle at 24% 43%,#51283b 12%,transparent 13%),radial-gradient(circle at 60% 30%,#ab4332 14%,transparent 16%),radial-gradient(circle at 35% 28%,#ffbf3d,#b44a36,#521729);box-shadow:-1em 0 1em #ff8d35;animation:spin 3s linear infinite}
+#raceTask{font:900 min(9vw,8dvh) Arial;padding:.27em .66em}
+#choices{display:flex;gap:min(4vw,5dvh)}
+.pick{font:900 min(7vw,6dvh) Arial;border:3px solid #e3fffd;border-radius:50%;background:radial-gradient(circle at 30% 25%,#7ef5dc,#0092b8 65%,#175291);width:min(20vw,15dvh);aspect-ratio:1;text-shadow:0 2px 4px #172055;box-shadow:0 5px #122459}
+#raceFeedback{color:#ffe389}
+@media(max-aspect-ratio:85/100){
+ #navRow{left:27%;top:78%;width:43%;font-size:.92em}
+ #navRow button{padding:.5em .6em}
+ #menu:not(.local) #mapCount{top:78%;left:72%}
+ #menu:not(.local) #launch{top:85%;font-size:min(4.6vw,2.45dvh)}
+ #menu:not(.local) #daily{top:90%}
+ #guardBtn{right:50%;translate:50% -50%;top:35%;font-size:.94em}
+ #guardBtn span{padding:.35em .55em}
+ .local #mapCount{top:54%}
+ #guardian img{height:17dvh;width:min(32vw,17dvh)}
+ .duel #guardian{top:29%;font-size:min(3.8vw,2.3dvh)}
+}
+@media(max-width:640px){
+ .beastGrid{grid-template-columns:1fr}
+ .beastTile{display:grid;grid-template-columns:34% auto;align-items:center;padding:.6em}
+ .beastTile img{grid-row:1/5}
+ #contents .beastTile h3,.beastTile .act{margin:.14em auto}
+ .badgeTabs{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-height:550px) and (min-aspect-ratio:85/100){
+ #navRow{width:55vw}
+ #guardBtn{font-size:.86em;right:7%;top:61%}
+ #guardian img{height:19dvh}
+ #quiz.duel #message{font-size:3dvh}
+ #stopTrial{font-size:.8em}
+}
+@media(min-aspect-ratio:85/100){
+ #navRow{width:min(48vw,63dvh)}
+ #navRow button{font-size:.74em}
+ #guardBtn{right:2.2%;top:65%}
+}
+.cleared .pin{border-radius:50%}
 </style>
 </head>
 <body>
@@ -512,7 +597,7 @@ button:active:not(:disabled){filter:brightness(.92)}
 <canvas id="sky" aria-hidden="true"></canvas>
 <canvas id="space" aria-hidden="true"></canvas>
 <svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
-<defs>
+<defs><filter id="matte" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncA type="linear" slope="1.9" intercept="-.81"/></feComponentTransfer></filter>
 <symbol id="volume" viewBox="0 0 32 32"><path d="M5 12H10L17 6V26L10 20H5Z" fill="currentColor"/><path d="M22 11Q26 16 22 21M25 6Q33 16 25 26"/></symbol>
 <symbol id="mute" viewBox="0 0 32 32"><path d="M4 12H9L16 6V26L9 20H4Z" fill="currentColor"/><path d="M21 13L28 20M28 13L21 20"/></symbol>
 <symbol id="expand" viewBox="0 0 32 32"><path d="M5 12V5H12M20 5H27V12M27 20V27H20M12 27H5V20" stroke-width="3.5"/></symbol>
@@ -562,18 +647,21 @@ button:active:not(:disabled){filter:brightness(.92)}
 <div class="caption" id="caption"></div>
 <svg id="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
 <div id="places" role="group" aria-labelledby="mapTitle"></div>
+<div id="navRow"><button id="chartSwitch"></button><button id="trainingBtn">训练场</button></div>
+<button id="guardBtn"></button>
 <button id="mapCount"></button>
 <div id="briefing" aria-live="polite"></div>
 <div id="daily"></div>
 <button id="launch" class="go"></button>
 </main>
 <main id="quiz" hidden>
-<div id="tracker"><div id="info"></div><div id="track"></div><div id="counter"></div></div>
+<div id="guardian"></div><div id="tracker"><div id="info"></div><div id="track"></div><div id="counter"></div></div>
 <div id="question" class="paper" aria-live="polite"></div>
 <div class="caption" id="message" aria-live="polite"></div>
 <div id="answers" class="orbits"></div>
 <div id="combo"></div><button id="hint"><svg><use href="#bulb"/></svg>提示</button>
 </main>
+<main id="training" hidden></main>
 <main id="end" hidden>
 <div class="paper" id="report">
 <h2 id="resultTitle"></h2><div id="resultSub"></div><div id="outcome"></div>
@@ -592,7 +680,7 @@ button:active:not(:disabled){filter:brightness(.92)}
 <button id="closeBtn" aria-label="关闭"><svg><use href="#close"/></svg></button>
 <h2 id="heading"></h2><div id="contents"></div>
 </dialog>
-<script>const {textures,cardArt,avatars,mapArt,friendsArt}={"friendsArt":["images/friendsArt0.jpg","images/friendsArt1.jpg","images/friendsArt2.jpg","images/friendsArt3.jpg","images/friendsArt4.jpg","images/friendsArt5.jpg","images/friendsArt6.jpg","images/friendsArt7.jpg","images/friendsArt8.jpg","images/friendsArt9.jpg"],"mapArt":["images/mapArt0.png","images/mapArt1.png","images/mapArt2.png","images/mapArt3.png","images/mapArt4.png","images/mapArt5.png","images/mapArt6.png","images/mapArt7.png","images/mapArt8.png","images/mapArt9.png","images/mapArt10.png","images/mapArt11.png","images/mapArt12.png","images/mapArt13.png","images/mapArt14.png","images/mapArt15.png"],"avatars":"images/avatars.jpg","textures":["images/textures0.jpg","images/textures1.jpg"],"cardArt":["images/cardArt0.jpg","images/cardArt1.jpg","images/cardArt2.jpg","images/cardArt3.jpg","images/cardArt4.jpg","images/cardArt5.jpg","images/cardArt6.jpg","images/cardArt7.jpg","images/cardArt8.jpg","images/cardArt9.jpg","images/cardArt10.jpg","images/cardArt11.jpg","images/cardArt12.jpg","images/cardArt13.jpg","images/cardArt14.jpg","images/cardArt15.jpg","images/cardArt16.jpg","images/cardArt17.jpg","images/cardArt18.jpg","images/cardArt19.jpg","images/cardArt20.jpg","images/cardArt21.jpg","images/cardArt22.jpg","images/cardArt23.jpg"]};
+<script>const {textures,cardArt,avatars,mapArt,friendsArt,expeditionArt}={"expeditionArt":["images/expeditionArt0.png","images/expeditionArt1.png","images/expeditionArt2.png","images/expeditionArt3.png","images/expeditionArt4.png","images/expeditionArt5.png","images/expeditionArt6.png","images/expeditionArt7.png","images/expeditionArt8.png","images/expeditionArt9.png","images/expeditionArt10.png","images/expeditionArt11.png","images/expeditionArt12.png","images/expeditionArt13.png","images/expeditionArt14.png","images/expeditionArt15.png","images/expeditionArt16.png","images/expeditionArt17.png","images/expeditionArt18.png","images/expeditionArt19.png","images/expeditionArt20.png","images/expeditionArt21.png","images/expeditionArt22.png","images/expeditionArt23.png","images/expeditionArt24.png","images/expeditionArt25.png","images/expeditionArt26.png","images/expeditionArt27.png","images/expeditionArt28.png","images/expeditionArt29.png","images/expeditionArt30.png","images/expeditionArt31.png","images/expeditionArt32.png","images/expeditionArt33.png"],"friendsArt":["images/friendsArt0.jpg","images/friendsArt1.jpg","images/friendsArt2.jpg","images/friendsArt3.jpg","images/friendsArt4.jpg","images/friendsArt5.jpg","images/friendsArt6.jpg","images/friendsArt7.jpg","images/friendsArt8.jpg","images/friendsArt9.jpg"],"mapArt":["images/mapArt0.png","images/mapArt1.png","images/mapArt2.png","images/mapArt3.png","images/mapArt4.png","images/mapArt5.png","images/mapArt6.png","images/mapArt7.png","images/mapArt8.png","images/mapArt9.png","images/mapArt10.png","images/mapArt11.png","images/mapArt12.png","images/mapArt13.png","images/mapArt14.png","images/mapArt15.png"],"avatars":"images/avatars.jpg","textures":["images/textures0.jpg","images/textures1.jpg"],"cardArt":["images/cardArt0.jpg","images/cardArt1.jpg","images/cardArt2.jpg","images/cardArt3.jpg","images/cardArt4.jpg","images/cardArt5.jpg","images/cardArt6.jpg","images/cardArt7.jpg","images/cardArt8.jpg","images/cardArt9.jpg","images/cardArt10.jpg","images/cardArt11.jpg","images/cardArt12.jpg","images/cardArt13.jpg","images/cardArt14.jpg","images/cardArt15.jpg","images/cardArt16.jpg","images/cardArt17.jpg","images/cardArt18.jpg","images/cardArt19.jpg","images/cardArt20.jpg","images/cardArt21.jpg","images/cardArt22.jpg","images/cardArt23.jpg"]};
 // All art uses logical screen coordinates. Large paper and paint layers are cached.
 const $=id=>document.getElementById(id), TAU=Math.PI*2, {sin,cos,hypot,atan2,min,max}=Math;
 const screenCtx=$('space').getContext('2d'), skyCtx=$('sky').getContext('2d');
@@ -841,6 +929,10 @@ function ship(i,x,y,size,angle){
   for(let x of [-245,245])path('M'+(x-6)+' 58l-86 158 h175 Z',linear(0,90,0,211,'#97faff92','#84ffff00'));
  }
  c.shadowBlur=12*D;c.shadowColor='#0e133f73';c.shadowOffsetY=5*D;
+ if(!i&&data.victories.includes(planetOf(data.cap)*3+1)){
+  const tone=hues[planetOf(data.cap)];
+  path('M-50 110 L-367 325 L-315 137 L-80 -88 Z M50 110 L367 325 L315 137 L80 -88 Z',tone,'#fffcab',15)
+ }
  c.drawImage(ships[i],-380,-380,760,760);end()
 }
 function party(x,y,num){
@@ -870,8 +962,9 @@ function frame(now){
   ship(1,W*(1-side),H*(narrow?.155:.19)+sin(t*2.1+2)*k*.033,k*1.19,-.22+.055*cos(t*1.7));
  }else if(view==='game'){
   let x=W*.5,y=H*.854,size=min(W*.206,H*.15),angle=.052*sin(t*2);
-  ship(1,slim?W*.856:W*.849,H*(slim?.372:.267)+sin(t*2)*3,min(W*.173,H*.18),-.19+.052*sin(t*2));
-  if(flight){
+  if(boss<0)ship(1,slim?W*.856:W*.849,H*(slim?.372:.267)+sin(t*2)*3,min(W*.173,H*.18),-.19+.052*sin(t*2));
+  if(boss>=0){drawBeam(now);ship(0,W*.5,H*.89,min(W*.14,H*.115),angle)}
+  else if(flight){
    const p=clamp((now-flight.at)/590,0,1),q=p*p*(3-2*p);
    x=mix(x,flight.x,q);y=mix(y,flight.y,q);angle=atan2(flight.x-W*.5,H*.854-flight.y)*sin(p*Math.PI);
    for(let i=1;i<12;i++){
@@ -880,9 +973,9 @@ function frame(now){
    }
    if(p===1&&!flight.burst){flight.burst=true;party(x,y,38)}
   }
-  if(!flight||!flight.burst)ship(0,x,y+3*sin(3*t),size,angle);
+  if(boss<0&&(!flight||!flight.burst))ship(0,x,y+3*sin(3*t),size,angle);
  }else{
-  if(!slim){ship(0,W*.14,H*.52,160*U,.5);ship(1,W*.86,H*.43,215*U,-.19)}
+  if(view!=='training'&&!slim){ship(0,W*.14,H*.52,160*U,.5);ship(1,W*.86,H*.43,215*U,-.19)}
  }
  for(let p of confetti){
   p.life-=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=dt*540;
@@ -913,7 +1006,7 @@ function shuffle(list){
 const showN=n=>(n>0?'＋':'−')+Math.abs(n);
 const expr=q=>q.nums[0]+q.nums.slice(1).map(showN).join('');
 const questionsPerRound=10;
-const baseScores={20:3,50:5,100:7};
+const baseScores={20:3,50:5,100:7,101:8,102:9,103:9};
 const modeExtras=[0,0,2,4];
 function questionValue(cap,kind){return baseScores[cap]+modeExtras[kind]}
 function aboveTen(nums){
@@ -1000,26 +1093,29 @@ const badges=[
  ['连算达人','完成一关连加减',s=>ranges.some(r=>countBy(s,r,3)),'+−'],
  ['星光满舱','累计获得 500 积分',s=>s.total>=500,'500'],
  ['百题勇士','累计完成 100 题',s=>s.solved>=100,'★'],
- ['全能领航员','完成全部 12 种组合',s=>Object.keys(s.clears).length===12,'♛']
+ ['全能领航员','完成启航星域 12 种组合',s=>ranges.every(c=>visited(s,c)===4),'♛']
 ];
-function chooseAnswer(s,value,day=localDay()){
- const key=keyFor(s.cap,s.kind),r=s.runs[key],q=r?.questions[r.index];
+function chooseAnswer(s,value,day=localDay(),id=-1){
+ if(id>=0&&(!bossOpen(s,id)||Math.floor(id/3)!==planetOf(s.cap)))return null;
+ const key=id>=0?starKey(id):keyFor(s.cap,s.kind),r=s.runs[key],q=r?.questions[r.index];
  if(!q||!q.options.includes(value)||q.miss.includes(value))return null;
  if(!startQuestion(s,q,day))return null;
- if(value!==q.answer){
+ if(value!==correctValue(q)){
   q.miss.push(value);r.streak=0;
   return {correct:false}
  }
  if(!q.miss.length){r.streak++;s.first++;r.first++}
  
- const worth=questionValue(s.cap,s.kind,q.nums);
+ grow(s,q);
+ const worth=questionValue(s.cap,q.mode??s.kind);
  const gain=q.miss.length?Math.floor(worth/2):worth;
  r.best=Math.max(r.streak,r.best);s.best=Math.max(s.best,r.best);
  s.solved++;s.total+=gain;s.balance+=gain;r.points+=gain;r.index++;q.gain=gain;
  const finished=r.index===questionsPerRound;
  if(finished){
-  s.complete++;s.clears[key]=countBy(s,s.cap,s.kind)+1;
-  s.last={cap:s.cap,kind:s.kind,number:s.clears[key],round:r};
+  const number=id>=0?completeBattle(s,r,id):(s.clears[key]=countBy(s,s.cap,s.kind)+1);
+  if(id<0||r.won)s.complete++;
+  s.last={cap:s.cap,kind:s.kind,number,round:r};
   delete s.runs[key]
  }
  const gained=unlock(s);
@@ -1029,7 +1125,7 @@ function chooseAnswer(s,value,day=localDay()){
 function unlock(s){
  const gained=[];
  badges.forEach((b,i)=>{
-  if(!s.awards.includes(i)&&b[2](s)){s.awards.push(i);gained.push(i)}
+  if(!s.awards.includes(i)&&b[2](s)){s.awards.push(i);s.medalDays[i]=localDay();gained.push(i)}
  });
  return gained
 }
@@ -1123,7 +1219,7 @@ function upgrade(s){
  s.usage??={};
  s.storyProgress??={};
  s.redemptions??={};
- return s
+ return expeditionState(s)
 }
 const seriesCount=(s,k)=>s.collection.filter(i=>groupOf(i)===k).length;
 const setsDone=s=>sets.filter((_,k)=>seriesCount(s,k)===8).length;
@@ -1140,7 +1236,7 @@ const meters=[
  [s=>s.solved,1],[s=>s.best,3],[s=>s.complete,1],[s=>s.best,10],
  ...ranges.map(n=>[s=>Number(passed(s,n)),1]),
  ...[2,3].map(m=>[s=>Number(ranges.some(n=>countBy(s,n,m))),1]),
- [s=>s.total,500],[s=>s.solved,100],[s=>Object.keys(s.clears).length,12],
+ [s=>s.total,500],[s=>s.solved,100],[s=>ranges.reduce((n,c)=>n+visited(s,c),0),12],
  ...entries.map(e=>[e[2],e[3]])
 ];
 function record(s,label,change,day=localDay()){
@@ -1241,7 +1337,7 @@ const companions=[
  ['六六萝','连续签到 3 天',3,s=>bestDailyRun(s.dates),'连续三天收到你的信号，我从土里钻出来啦！'],
  ['猫细君','一关内连续答对 10 题',10,s=>s.best,'我的胡须探测到，十道题都一次答对啦！'],
  ['星星宝','点亮森语星全部地点',4,s=>visited(s,20),'森林里的四盏灯，一闪一闪都是我的朋友。'],
- ['蓝钻王','点亮全部 12 座灯塔',12,s=>ranges.reduce((n,c)=>n+visited(s,c),0),'我把整条回家航线，珍藏在这颗蓝钻里。'],
+ ['蓝钻王','点亮启航星域 12 座灯塔',12,s=>ranges.reduce((n,c)=>n+visited(s,c),0),'我把整条回家航线，珍藏在这颗蓝钻里。'],
  ['长毛儿','点亮琥珀星全部地点',4,s=>visited(s,50),'抖抖身上的沙子，我们看见了金色星图！'],
  ['绿精灵','累计完成 100 道闯关题',100,s=>s.solved,'你解开了一百道题，我种下了一百颗小星星。'],
  ['长触蚯','累计通关 20 次',20,s=>s.complete,'跟着我的触角走，下一座小岛就在前面！'],
@@ -1274,6 +1370,131 @@ function useMakeup(s,target,day=localDay()){
  return {gained:unlock(s),friends:earnedFriends(s).filter(i=>!old.includes(i))}
 }
 
+// IDs above 100 represent destinations, never numeric bounds.
+const sectors=[...ranges,101,102,103];
+const topics=['20 以内','50 以内','100 以内','进退位','多步连算','数学谜题'];
+const lessons=[modes,modes,modes,['进位加法','退位减法','进退混合','跨十连算'],['连加','连减','先加后减','四数连算'],['找加数','找减数','数字规律','找起点']];
+const beasts=['贪吃毛毛虫','迷雾蜘蛛','森林守护龙','沙丘蝎子','岩石巨人','黄金狮鹫','雪球怪','冰晶巨兽','极光冰龙','泡泡章鱼','深海巨蟹','海洋鲸王','火焰蜥蜴','熔岩石人','火山霸王龙','乌云精灵','雷电飞鸟','天空神龙'];
+const cures=['把树叶上的星屑洗掉，毛毛虫终于能吃到嫩叶了。','雾气散了，蜘蛛把银丝织成一张星图。','巨龙张开翅膀，整片森林重新响起鸟鸣。','蝎子从沙堆里找回了丢失的指南针。','巨人搬开石块，露出了通往遗迹的小路。','狮鹫振翅，风沙中出现一条金色航线。','雪球怪摘掉了冻在鼻尖的冰块。','巨兽敲响水晶，沉睡的冰川传来回声。','冰龙把一道极光系在了你的火箭上。','章鱼吹出泡泡，为小鱼们照亮归途。','巨蟹剪开渔网，海龟重获自由。','鲸王唱起古老的歌，海底神殿重现光芒。','蜥蜴带着火种回到了温暖的岩洞。','石人搭起一座不会融化的桥。','霸王龙引导岩浆流入空谷，守住了小镇。','乌云变成了给花朵浇水的小雨。','雷鸟用闪电点亮了钟楼。','神龙衔来彩虹，在云海写下你的名字。'];
+const need=[6,7,8],bounty=[20,30,50];
+const planetOf=cap=>sectors.indexOf(cap);
+const lesson=(cap,k)=>lessons[planetOf(cap)][k];
+const region=cap=>topics[planetOf(cap)];
+const finishedWorlds=s=>sectors.filter(c=>visited(s,c)===4).length;
+const discovered=(s,p)=>p<3||s.settings.allPlanets||ranges.filter(c=>visited(s,c)===4).length>=p-2||visited(s,sectors[p])>0||Object.keys(s.runs).some(k=>k.startsWith(sectors[p]+'_'));
+const bossOpen=(s,id)=>Number.isInteger(id)&&id>=0&&id<18&&visited(s,sectors[Math.floor(id/3)])===4&&(id%3===0||s.victories.includes(id-1));
+const starKey=id=>'guardian_'+id;
+const answerLine=q=>q.rule===2?q.nums.concat(q.answer).join('，'):expr(q)+'＝'+q.answer;
+function taskText(q){
+ const [a,b]=q.nums;
+ if(q.rule===2)return q.nums.join('，')+'，?';
+ if(q.rule===1)return a+(b>0?'＋':'−')+'?＝'+q.answer;
+ if(q.rule===3)return '?'+showN(b)+'＝'+q.answer;
+ return expr(q)+'＝?'
+}
+function explanation(q){
+ const [a,b]=q.nums;
+ if(q.rule===2)return '每次'+(b>a?'增加':'减少')+Math.abs(b-a)+'，看看最后一个数。';
+ if(q.rule===1)return b>0?'用和减去已知的加数。':'从第一个数里减去等号右边的数。';
+ if(q.rule===3)return '倒着算，从 '+q.answer+' 开始'+(b>0?'减去':'加上')+Math.abs(b)+'。';
+ const v=[a];for(const n of q.nums.slice(1))v.push(v.at(-1)+n);
+ return '从左往右算，先算 '+a+showN(b)+'，再依次算后面的数。'
+}
+function crosses(a,b){return a%10+b%10<0||a%10+b%10>=10}
+function advancedQuestion(cap,k,i){
+ let nums,answer,rule=0,solution;
+ if(cap===101){
+  const minus=k===1||(k>1&&i%2===1);
+  let a,b,d;
+  do{
+   a=int(11,89);b=int(1,49)*(minus?-1:1);d=int(1,39)*(minus?1:-1)
+  }while(!crosses(a,b)||a+b<1||a+b>100||(k===3&&(a+b+d>100||a+b+d<0||b===-d||!crosses(a+b,d))));
+  nums=k===3?[a,b,d]:[a,b]
+ }else if(cap===102){
+  const signs=[[1,1],[-1,-1],[1,-1],i%2?[1,-1,1]:[-1,1,-1]][k];
+  do{
+   nums=[int(12,89),...signs.map(sign=>sign*int(6,39))];
+   let sum=0;
+   if(nums.every(n=>(sum+=n)>=0&&sum<=100)&&nums[1]!==-nums[2]&&nums[2]!==-nums[3])break
+  }while(true)
+ }else if(k===2){
+  const d=int(2,12)*(i%2?1:-1),a=int(1,100-3*Math.abs(d))+(d<0?-3*d:0);
+  nums=[a,a+d,a+2*d];answer=a+3*d;rule=2
+ }else{
+  const high=int(15,100),part=int(2,high-2);
+  nums=k===1||k===3&&i%2?[high,-part]:[high-part,part];
+  rule=k===3?3:1;solution=k===3?nums[0]:part
+ }
+ answer??=nums.reduce((a,b)=>a+b);
+ const target=solution??answer;
+ const wrong=shuffle([-10,10,-1,1,2,-2,5,-5].map(n=>target+n).filter(n=>n>=0&&n<=100));
+ return {nums,answer,target,rule,options:shuffle([target,...wrong.slice(0,2)]),miss:[]}
+}
+const correctValue=q=>q.target??q.answer;
+function newRound(cap,k,id=-1){
+ if(cap<=100&&id<0)return makeRound(cap,k);
+ const r={questions:[],index:0,points:0,streak:0,best:0,first:0,awards:[]};
+ const plan=id<0?Array(10).fill(k):shuffle([[0,0,0,1,1,1,2,2,3,3],[0,0,1,1,2,2,2,3,3,3],[0,1,2,2,2,3,3,3,3,3]][id%3].slice());
+ const counts=[0,0,0,0],used=new Set();
+ for(const mode of plan){
+  let q;
+  do{q=cap>100?advancedQuestion(cap,mode,counts[mode]):makeRound(cap,mode).questions[0]}while(used.has(taskText(q)));
+  used.add(taskText(q));counts[mode]++;q.mode=mode;r.questions.push(q)
+ }
+ return r
+}
+function completeBattle(s,r,id){
+ r.boss=id;r.won=r.first>=need[id%3];r.bonus=0;
+ if(r.won&&!s.victories.includes(id)){
+  s.victories.push(id);r.bonus=bounty[id%3];s.balance+=r.bonus;s.total+=r.bonus;r.points+=r.bonus;
+  record(s,beasts[id]+' · 首次守护',r.bonus)
+ }
+ s.battles[id]=(s.battles[id]||0)+1;
+ return s.battles[id]
+}
+function grow(s,q){
+ if(q.miss.length){s.growth.fixed++;return}
+ if(q.rule)return;
+ let x=q.nums[0],carry=false,borrow=false;
+ for(const b of q.nums.slice(1)){
+  if(crosses(x,b)){if(b>0)carry=true;else borrow=true}
+  x+=b
+ }
+ if(carry)s.growth.carry++;
+ if(borrow)s.growth.borrow++;
+ if(q.nums.length>=3)s.growth.chain++
+}
+function expeditionState(s){
+ s.victories??=[];s.battles??={};s.records??={};s.medalDays??={};
+ s.growth??={fixed:0,carry:0,borrow:0,chain:0,races:0,speed:0,perfect:0,rocks:0,records:0};
+ return s
+}
+const moreBadges=[
+ ['初次胜利','救出一位守护兽',s=>s.victories.length,1,'✦'],
+ ...['森林英雄','沙漠英雄','冰雪英雄'].map((n,i)=>[n,'救出'+beasts[i*3+2],s=>Number(s.victories.includes(i*3+2)),1,['森','沙','冰'][i]]),
+ ['巨兽专家','救出 9 位守护兽',s=>s.victories.length,9,'9'],
+ ['银河守护者','救出全部守护兽',s=>s.victories.length,18,'18'],
+ ['初次竞速','完成一次训练',s=>s.growth.races,1,'▶'],
+ ['极速先锋','极速穿梭单局答对 10 题',s=>s.growth.speed,10,'速'],
+ ['完美飞行','完成十连对飞行',s=>s.growth.perfect,1,'◎'],
+ ['陨石猎手','累计击碎 20 颗陨石',s=>s.growth.rocks,20,'☄'],
+ ['突破自我','刷新一次个人纪录',s=>s.growth.records,1,'↑'],
+ ['时间大师','完成 10 次训练',s=>s.growth.races,10,'时'],
+ ['修复第一颗星','订正一道闯关题',s=>s.growth.fixed,1,'✧'],
+ ['知错能改','订正 10 道闯关题',s=>s.growth.fixed,10,'改'],
+ ['连算能手','首次答对 30 道连算',s=>s.growth.chain,30,'连'],
+ ['千题大师','完成 1000 道闯关题',s=>s.solved,1000,'千'],
+ ['进位达人','首次答对 30 道进位题',s=>s.growth.carry,30,'＋'],
+ ['退位达人','首次答对 30 道退位题',s=>s.growth.borrow,30,'−'],
+ ['新大陆','在远征区点亮一座灯塔',s=>sectors.slice(3).reduce((n,c)=>n+visited(s,c),0),1,'◇'],
+ ...['深海探险家','火山勇士','天空旅行者'].map((n,i)=>[n,'点亮'+['深蓝星','熔岩星','云梦星'][i]+'的四座灯塔',s=>visited(s,101+i),4,['海','火','云'][i]]),
+ ['星图绘制师','点亮 18 座灯塔',s=>sectors.reduce((n,c)=>n+visited(s,c),0),18,'✎'],
+ ['宇宙漫游者','点亮全部 24 座灯塔',s=>finishedWorlds(s),6,'♛']
+];
+for(const [name,desc,get,target,mark] of moreBadges){
+ badges.push([name,desc,s=>get(s)>=target,mark]);meters.push([get,target])
+}
+
 // Each row follows a planet's four stops. The saved arithmetic keys stay unchanged.
 const worlds=[
  {name:'森语星',goal:'唤醒森林里的四盏路灯',stops:[
@@ -1292,17 +1513,40 @@ const worlds=[
   ['听星湾','天线收到一串电波。破译 10 段太空密语！','听，飞碟在说“我看见你们啦”！','电波'],
   ['极光堡','点亮城堡的 10 扇窗，让极光铺满夜空！','极光从城堡升起，在天空架起了彩桥！','窗灯']]}
 ];
-const stopInfo=()=>worlds[ranges.indexOf(data.cap)].stops[data.kind];
+worlds.push(
+ {name:'深蓝星',goal:'修好鲸王的海底声呐',stops:[
+ ['珊瑚礁','收集 10 枝珊瑚，搭起小鱼的新家。','鱼群从珊瑚里游了出来。','珊瑚'],
+ ['沉船湾','搬开 10 块木板，找回海图。','海图上浮现一条银色航线。','木板'],
+ ['珍珠滩','寻找 10 颗闪光的珍珠。','珍珠照亮了通往神殿的路。','珍珠'],
+ ['潮汐殿','接好 10 段声呐线路，呼叫鲸王！','海底传来了鲸王的歌声。','回声']]},
+ {name:'熔岩星',goal:'穿越熔岩，重燃火山之心',stops:[
+ ['玄武桥','架好 10 块石板，跨过熔岩河。','桥的那边藏着古老的矿井。','石板'],
+ ['矿车谷','送回 10 车闪闪发亮的矿石。','矿石变成了锻造锤。','矿石'],
+ ['星火炉','敲响铁砧，打造 10 枚冷却环。','冷却环装进了火箭。','圆环'],
+ ['赤焰峰','打开 10 道闸门，让岩浆安全流走。','赤焰峰安静了下来。','闸门']]},
+ {name:'云梦星',goal:'解开云层里的数学暗号',stops:[
+ ['热气港','给 10 个气球补充热气。','一座彩虹桥露出了头。','气球'],
+ ['彩虹桥','补好 10 块缺失的彩色积木。','桥上的颜色又连起来了。','积木'],
+ ['时光塔','找到 10 个齿轮转动的规律。','停了很久的钟又响了。','齿轮'],
+ ['梦之城','倒推 10 组密码，打开梦境之门。','天空神龙终于从梦中醒来。','密码']]}
+);
+hues.push('#68e7ff','#ffad7b','#ffadee');
+let pageIndex=0;
+const stopInfo=()=>worlds[planetOf(data.cap)].stops[data.kind];
 const lights=cap=>modes.filter((_,i)=>countBy(data,cap,i)>0).length;
-const beaconCount=()=>ranges.reduce((n,cap)=>n+lights(cap),0);
-function destination(cap=data.cap,kind=data.kind){
- const start=ranges.indexOf(cap)*4+kind;
- const order=Array.from({length:12},(_,i)=>(start+i)%12);
- const find=check=>order.find(n=>check(ranges[Math.floor(n/4)],n%4));
- const n=find((c,k)=>data.runs[keyFor(c,k)])??find((c,k)=>!countBy(data,c,k))??start;
- return [ranges[Math.floor(n/4)],n%4]
+const beaconCount=()=>sectors.reduce((n,cap)=>n+lights(cap),0);
+function destination(){
+ const zone=sectors.slice(pageIndex*3,pageIndex*3+3).filter(c=>discovered(data,planetOf(c)));
+ if(zone.includes(data.cap))zone.unshift(...zone.splice(zone.indexOf(data.cap),1));
+ if(zone[0]===data.cap&&lights(data.cap)===4&&!data.victories.includes(planetOf(data.cap)*3+2))return [data.cap,data.kind];
+ for(const test of [(c,k)=>data.runs[keyFor(c,k)],(c,k)=>!countBy(data,c,k)]){
+  for(const c of zone)for(let i=0;i<4;i++)if(test(c,i))return [c,i]
+ }
+ return [zone[0]??101,0]
 }
 function visit(cap,kind){
+ if(!discovered(data,planetOf(cap)))return lockedPlanet(planetOf(cap));
+ boss=-1;pageIndex=Number(cap>100);
  const next=kind??modes.findIndex((_,i)=>data.runs[keyFor(cap,i)]);
  const fresh=modes.findIndex((_,i)=>!countBy(data,cap,i));
  data.kind=next>=0?next:fresh>=0?fresh:0;
@@ -1311,6 +1555,8 @@ function visit(cap,kind){
 }
 function leaveMap(){
  if(busy)return;
+ if(view==='training'){finishTraining(true);return}
+ if(boss>=0){visit(data.cap,data.kind);guardianMenu();return}
  if(view==='game'||view==='end')visit(data.cap,data.kind);
  else menu();
  sound(523,392)
@@ -1320,7 +1566,7 @@ const reflowMap=()=>{if(view==='menu'||view==='surface')refresh()};
 if(tallMap.addEventListener)tallMap.addEventListener('change',reflowMap);
 else tallMap.addListener(reflowMap);
 function refresh(){
- const home=view==='menu',portrait=tallMap.matches,planet=ranges.indexOf(data.cap);
+ const home=view==='menu',portrait=tallMap.matches,planet=planetOf(data.cap);
  const world=worlds[planet],done=beaconCount(),[suggested,kind]=destination();
  const positions=home?(portrait?[[26,33],[73,49],[27,65]]:[[20,47],[50,43],[80,47]]):
   (portrait?[[25,29],[75,29],[75,52],[25,52]]:[[15,41],[38,34],[62,41],[85,34]]);
@@ -1328,21 +1574,25 @@ function refresh(){
   (portrait?'M25 29 Q50 20 75 29 C98 38 87 51 75 52 Q50 42 25 52':'M15 41 Q22 27 38 34 T62 41 Q76 45 85 34');
  $('menu').classList.toggle('local',!home);
  $('menu').style.setProperty('--accent',home?'#9eefff':hues[planet]);
- $('mapTitle').textContent=home?'太空口算':world.name+' · '+data.cap+' 以内';
- $('caption').textContent=home?(done===12?'飞碟到家啦！再去喜欢的星球看看吧':'飞碟迷路了！点亮 12 座灯塔，带它回家') :lights(data.cap)===4?'四座灯塔都亮了！可以再来挑战一次':world.goal;
+ $('mapTitle').textContent=home?'太空口算':world.name+' · '+region(data.cap);
+ $('caption').textContent=home?(pageIndex?'星海远征  ·  寻找三颗失落的星球':'启航星域  ·  点亮灯塔，唤醒守护兽') :lights(data.cap)===4?'四灯齐亮！前往守护战':world.goal;
  $('route').innerHTML='<path d="'+route+'"/><path d="'+route+'"/>';
  $('places').replaceChildren(...positions.map(([x,y],i)=>{
-  const el=document.createElement('button'),cap=home?ranges[i]:data.cap;
-  const sprite=home?i:4+planet*4+i;
+  const j=i+pageIndex*3,el=document.createElement('button'),cap=home?sectors[j]:data.cap;
+  const sprite=home?i:4+(planet%3)*4+i;
+  const locked=home&&!discovered(data,j),outer=home?j>=3:planet>=3;
   const amount=home?lights(cap):countBy(data,cap,i);
-  const active=home?suggested===cap:data.kind===i;
+  const active=home?!locked&&suggested===cap:data.kind===i;
   const pending=home?modes.some((_,j)=>data.runs[keyFor(cap,j)]):data.runs[keyFor(cap,i)];
   el.className='place'+(active?' current':'')+((home?amount===4:amount>0)?' cleared':'');
-  el.style.cssText='left:'+x+'%;top:'+y+'%;--tone:'+hues[home?i:planet]+';--delay:-'+(i*.83)+'s';
-  const tag=home?worlds[i].name:world.stops[i][0];
-  const info=home?cap+' 以内':modes[i];
-  const state=home?'<span class="lights" aria-label="已点亮 '+amount+' 座灯塔">'+modes.map((_,j)=>'<i class="'+(countBy(data,cap,j)?'on':'')+'">★</i>').join('')+'</span>':'';
-  el.innerHTML='<img alt="" draggable="false" src="'+mapArt[sprite]+'"><b class="pin">'+(home?['Ⅰ','Ⅱ','Ⅲ'][i]:i+1)+'</b><span class="placeLabel"><b>'+tag+'</b><small>'+info+'</small>'+state+'</span>'+(pending?'<em class="ongoing">'+(home?'探索中':pending.index+'/10')+'</em>':'');
+  el.style.cssText='left:'+x+'%;top:'+y+'%;--tone:'+hues[home?j:planet]+';--delay:-'+(i*.83)+'s';
+  const tag=home?worlds[j].name:world.stops[i][0];
+  const info=home?(locked?'尚未发现':region(cap)):lesson(cap,i);
+  const state=home&&!locked?'<span class="lights" aria-label="已点亮 '+amount+' 座灯塔">'+modes.map((_,j)=>'<i class="'+(countBy(data,cap,j)?'on':'')+'">★</i>').join('')+'</span>':'';
+  el.innerHTML='<img alt="" draggable="false" src="'+(outer?expeditionArt:mapArt)[sprite]+'"><b class="pin">'+(home?['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ','Ⅵ'][j]:i+1)+'</b><span class="placeLabel"><b>'+tag+'</b><small>'+info+'</small>'+state+'</span>'+(pending?'<em class="ongoing">'+(home?'探索中':pending.index+'/10')+'</em>':'');
+  if(outer)el.classList.add('outer');
+  if(locked)el.classList.add('fog');
+  if(home&&data.victories.includes(j*3+2))el.classList.add('mastered');
   el.querySelector('img').onerror=()=>el.classList.add('lostArt');
   if(!home)el.setAttribute('aria-pressed',active);
   el.onclick=()=>{
@@ -1356,19 +1606,14 @@ function refresh(){
   };
   return el
  }));
- $('mapCount').textContent=home?'航行日志　'+done+' / 12':'星际地图';
+ $('mapCount').textContent=home?'航行日志　'+done+' / 24':'星际地图';
  $('mapCount').onclick=home?journal:menu;
  $('launch').onclick=home?()=>visit(suggested,kind):depart;
- if(home)$('launch').innerHTML=icon('play')+(done===12?'再出发':data.runs[keyFor(suggested,kind)]?'继续探索':'前往')+' · '+worlds[ranges.indexOf(suggested)].name;
- updatePractice()
-}
-function journal(){
- const complete=beaconCount()===12;
- const log=worlds.map((w,i)=>'<div class="logline"><img src="'+mapArt[i]+'" alt=""><strong>'+w.name+'</strong><span>'+lights(ranges[i])+' / 4</span>'+action('visit:'+i,'前往','mint')+'</div>').join('');
- modal(complete?'飞碟平安到家！':'星际航行日志','<img class="wingStar" alt="" src="'+(complete?mapArt[3]:(ships[1]?.toDataURL()||mapArt[3]))+'">'+sub(complete?esc(data.profile?.name||'小小')+'船长，十二座灯塔连成一条光路。飞碟沿着它飞回了家，送给你一枚飞翼星！':'一场流星雨吹灭了导航灯。每到一个新地点，完成 10 道题，就能点亮一座灯塔。')+log+ok('收好日志'))
+ if(home)$('launch').innerHTML=icon('play')+(done===24?'再出发':data.runs[keyFor(suggested,kind)]?'继续探索':'前往')+' · '+worlds[planetOf(suggested)].name;
+ navigation(home,planet);updatePractice()
 }
 function nextStop(){
- if(beaconCount()===12){menu();journal();sound(523,659,784,1047,1319);return}
+ if(boss>=0||lights(data.cap)===4){visit(data.cap,data.kind);guardianMenu();return}
  if(!allowance(data).left){menu();return}
  visit(...destination())
 }
@@ -1392,17 +1637,22 @@ function depart(){
 }
 
 const saveKey='paper-space-math-1';
+const legacyKey=saveKey+'-before-2';
+let boss=-1;
 let data=emptyState(),canSave=true,view='menu',busy=false,audio,toastTimer,medalImages=[];
 try{
  const saved=JSON.parse(localStorage.getItem(saveKey));
- if(saved&&ranges.includes(saved.cap)&&modes[saved.kind]&&saved.runs)data=saved
+ if(saved&&sectors.includes(saved.cap)&&modes[saved.kind]&&saved.runs){
+  data=saved;
+  if(!saved.victories&&!localStorage.getItem(legacyKey))localStorage.setItem(legacyKey,JSON.stringify({format:saveKey,version:1,state:saved}))
+ }
 }catch{canSave=false}
-upgrade(data);
+upgrade(data);unlock(data);
 function save(){
  syncBar();
  try{localStorage.setItem(saveKey,JSON.stringify(data))}catch{canSave=false}
 }
-const key=()=>keyFor(data.cap,data.kind);
+const key=()=>boss>=0?starKey(boss):keyFor(data.cap,data.kind);
 const run=()=>data.runs[key()];
 function wake(){
  if(!data.sound||!window.AudioContext)return;
@@ -1431,7 +1681,9 @@ function orb(value,i){
  return btn
 }
 function setView(name){
- view=name;$('dock').hidden=name==='game';$('profile').hidden=$('parent').hidden=name!=='menu';flight=null;busy=false;
+ view=name;$('training').hidden=name!=='training';
+ $('quiz').classList.toggle('duel',boss>=0);
+ $('dock').hidden=name==='game'||name==='training';$('profile').hidden=$('parent').hidden=name!=='menu';flight=null;busy=false;
  $('menu').hidden=name!=='menu'&&name!=='surface';
  $('back').setAttribute('aria-label',name==='surface'?'返回星际地图':'返回地点地图');$('quiz').hidden=name!=='game';$('end').hidden=name!=='end';
  $('back').hidden=name==='menu';$('toast').hidden=true;
@@ -1451,12 +1703,12 @@ function updatePractice(){
   if(local){
    const r=run(),n=countBy(data,data.cap,data.kind);
    $('launch').innerHTML=available?icon('play')+(!left?'继续订正':r?'继续任务':n?'再次挑战':'出发闯关'):(max?'今天完成啦':'练习已暂停');
-   $('briefing').innerHTML='<b>'+stopInfo()[0]+' · '+modes[data.kind]+'　'+(r?'已答 '+r.index+'/10 题':'10 题')+' · 每题 '+questionValue(data.cap,data.kind)+' 分</b><span>'+stopInfo()[1]+'</span>'
+   $('briefing').innerHTML='<b>'+stopInfo()[0]+' · '+lesson(data.cap,data.kind)+'　'+(r?'已答 '+r.index+'/10 题':'10 题')+' · 每题 '+questionValue(data.cap,data.kind)+' 分</b><span>'+stopInfo()[1]+'</span>'
   }
   $('daily').textContent=!max?'家长已暂停答题':max===Infinity?'今天已答 '+used+' 题':left?'今天还可答 '+left+' / '+max+' 题':available?'这道题还可以订正':'明天再来探险吧'
  }
  if(view==='end'){
-  $('next').textContent=beaconCount()===12?'回家庆典':left?'下一站':'回首页休息';
+  $('next').textContent=boss>=0?'守护星图':lights(data.cap)===4?'守护战':left?'下一站':'回首页休息';
   $('remaining').textContent=max===Infinity?'今天已答 '+used+' 题':left?'今天还可答 '+left+' 题':'今天的练习完成啦，休息一下吧！'
  }
 }
@@ -1468,11 +1720,11 @@ function rest(){
   sub(max?'今天已答 '+used+' 题，进度已保存。<br>休息一下，明天再来探险吧！':'家长已暂停答题。进度会保留。')+ok('知道啦'))
 }
 function menu(){
- setView('menu');refresh()
+ boss=-1;setView('menu');refresh()
 }
 function begin(){
  if(!canAnswer(data,currentQuestion())){rest();return}
- if(!run())data.runs[key()]=makeRound(data.cap,data.kind);
+ if(!run())data.runs[key()]=newRound(data.cap,data.kind,boss);
  save();wake();sound(392,523,659,784);
  setView('game');present()
 }
@@ -1481,7 +1733,8 @@ function message(html,color){
 }
 function tracker(r){
  $('counter').textContent=Math.min(10,r.index+1)+' / 10';
- $('info').textContent=stopInfo()[0];
+ $('info').textContent=boss>=0?'守护战':stopInfo()[0];
+ if(boss>=0)renderGuardian(r);
  $('track').innerHTML=r.questions.map((q,i)=>'<b class="'+(i<r.index?(q.miss.length?'retry':'lit'):i===r.index?'now':'')+'"></b>').join('');
  $('combo').textContent=r.streak>=2?'连对 '+r.streak+' 题':'本关 '+r.points+' 分'
 }
@@ -1490,8 +1743,9 @@ function present(){
  if(!canAnswer(data,q)){rest();return}
  busy=false;flight=null;tracker(r);
  $('hint').disabled=false;
- $('question').classList.toggle('long',q.nums.length===3);
- $('question').innerHTML=q.nums.map((n,i)=>(i?'<span>'+(n<0?'−':'+')+'</span>':'')+Math.abs(n)).join('')+'<span>=</span><b>?</b>';
+ $('question').classList.toggle('long',q.nums.length>=3||!!q.rule);
+ if(q.rule)$('question').innerHTML=taskText(q).replace('?','<b>?</b>');
+ else $('question').innerHTML=q.nums.map((n,i)=>(i?'<span>'+(n<0?'−':'+')+'</span>':'')+Math.abs(n)).join('')+'<span>=</span><b>?</b>';
  $('answers').replaceChildren(...q.options.map((a,i)=>{
   const btn=orb(a,i);
   if(q.miss.includes(a)){btn.disabled=true;btn.classList.add('wrong')}
@@ -1500,21 +1754,22 @@ function present(){
  promptValue(q,r)
 }
 function promptValue(q,r){
- const value=questionValue(data.cap,data.kind,q.nums);
+ const value=questionValue(data.cap,q.mode??data.kind);
  if(q.miss.length)message('再试试 · 订正得 '+Math.floor(value/2)+' 分','#ffdf87');
- else message((q.nums.length===3?'从左往右算':'点选答案星球')+' · 本题 '+value+' 分')
+ else message((q.rule===2?'找规律':q.rule?'找出问号里的数':q.nums.length>=3?'从左往右算':'点选答案星球')+' · 本题 '+value+' 分')
 }
 function answer(n,button){
  if(busy||view!=='game'||$('modal').open)return;
  if(!canAnswer(data,currentQuestion())){rest();return}
  const old=earnedFriends(data);
- const r=run(),result=chooseAnswer(data,n);
+ const r=run(),result=chooseAnswer(data,n,localDay(),boss);
  if(!result)return;
+ if(boss>=0)beam(r,result.correct);
  if(result.correct){
   const ids=earnedFriends(data).filter(i=>!old.includes(i));
   if(ids.length)r.friends=[...(r.friends||[]),...ids]
  }
- if(result.correct)record(data,'答题 · '+data.cap+' 以内'+modes[data.kind],result.gain);
+ if(result.correct)record(data,boss>=0?'守护 · '+beasts[boss]:'答题 · '+region(data.cap)+lesson(data.cap,data.kind),result.gain);
  save();wake();
  if(!result.correct){
   button.classList.add('wrong');button.disabled=true;sound(330,262);
@@ -1531,7 +1786,7 @@ function answer(n,button){
  syncBar();
  $('track').children[r.index-1].className=r.questions[r.index-1].miss.length?'retry':'lit';
  $('combo').textContent='本关 '+r.points+' 分';
- message((r.streak>0&&r.streak%3===0?r.streak+' 连对！':r.questions[r.index-1].miss.length?'订正成功！':stopInfo()[3]+' '+r.index+'/10！')+' ＋'+result.gain+' 分','#ffea8c');
+ message((r.streak>0&&r.streak%3===0?r.streak+' 连对！':r.questions[r.index-1].miss.length?'订正成功！':(boss>=0?'星光':stopInfo()[3])+' '+r.index+'/10！')+' ＋'+result.gain+' 分','#ffea8c');
  if(r.friends?.some(i=>!old.includes(i))&&!result.finished)toast('获得伙伴金卡 · '+r.friends.filter(i=>!old.includes(i)).map(i=>companions[i][0]).join('、'));
  else if(result.gained.length&&!result.finished)toast('获得成就 · '+result.gained.map(i=>badges[i][0]).join('、'));
  setTimeout(()=>{if(result.finished)report();else present()},1350)
@@ -1542,16 +1797,21 @@ function report(){
  setView('end');party(W*.5,H*.4,98);sound(523,659,784,1047,988,1047,1319);
  updatePractice();
  $('resultTitle').textContent=r.first===10?'十题全对！':'闯关成功！';
- $('resultSub').textContent=stopInfo()[0]+' · '+cap+' 以内'+modes[kind]+' · 第 '+number+' 次通关';
- $('outcome').textContent=(number===1?'灯塔点亮！':'')+stopInfo()[2]+'（'+beaconCount()+'/12）';
+ $('resultSub').textContent=stopInfo()[0]+' · '+region(cap)+lesson(cap,kind)+' · 第 '+number+' 次通关';
+ $('outcome').textContent=(number===1?'灯塔点亮！':'')+stopInfo()[2]+'（'+beaconCount()+'/24）';
+ if(boss<0&&number===1&&lights(cap)===4){
+  const n=ranges.filter(c=>lights(c)===4).length;
+  $('outcome').textContent=stopInfo()[2]+' 守护战已开启！'+(cap<=100&&!visited(data,sectors[2+n])?'发现新星球 · '+worlds[2+n].name:'')
+ }
  $('summary').innerHTML=stats([['本关积分','+'+r.points],['首次答对',r.first+'/10'],['最多连对',r.best]]);
  $('honors').innerHTML='<img src="'+dots[1]+'" alt="">'+(r.awards.length?'新成就 · '+r.awards.map(i=>badges[i][0]).join('、'):'累计 '+data.total+' 积分，已完成 '+data.complete+' 关')+friendNotice(r.friends);
+ if(boss>=0)battleOutcome(r);
 }
 async function init(){
  W=innerWidth;H=innerHeight;dots=[mapArt[3],mapArt[3]];document.body.classList.add('simpleSky');
  $('next').onclick=nextStop;
  $('back').onclick=leaveMap;
- menu();if(!canSave)toast('当前浏览器只能临时记分')
+ pageIndex=Number(data.cap>100);menu();if(!canSave)toast('当前浏览器只能临时记分')
  $('startup').remove();
  try{await artwork();document.body.classList.remove('simpleSky')}
  catch(error){console.warn('简洁星空模式',error)}
@@ -1559,7 +1819,7 @@ async function init(){
 
 // A reusable sticker for the achievement album.
 function medal(i){
- const hue=[43,190,22,46,164,30,268,343,203,35,284,10,195,280,340,160,218,42][i];
+ const hue=[43,190,22,46,164,30,268,343,203,35,284,10,195,280,340,160,218,42][i]??(i*137%360);
  const color=(n)=>'hsl('+hue+',88%,'+n+'%)';
  return layer(116,126,1.8,()=>{
   at(58,49);
@@ -1597,19 +1857,21 @@ const close=()=>$('modal').close();
 const ok=(text='知道啦')=>'<button class="go" id="ok">'+text+'</button>';
 function ledger(){
  let html='<div class="wallet">可用积分 <b>'+data.balance+'</b>'+action("logs","积分明细")+'</div><div class="stats">'+stats([['累计积分',data.total],['完成关卡',data.complete],['完成题数',data.solved],['最多连对',data.best]])+'</div>';
- html+='<h3>各星球通关次数</h3><div class="ledger"><b>题型</b>'+ranges.map(n=>'<b>'+n+' 以内</b>').join('');
+ html+=sub('守护兽 '+data.victories.length+' / 18 · 训练 '+data.growth.races+' 次 · 灯塔 '+beaconCount()+' / 24');
+ html+='<h3>启航星域通关次数</h3><div class="ledger"><b>题型</b>'+ranges.map(n=>'<b>'+n+' 以内</b>').join('');
  modes.forEach((m,i)=>{
   html+='<b>'+m+'</b>'+ranges.map(n=>'<span>'+countBy(data,n,i)+'</span>').join('')
  });
- html+='</div><p>首次尝试就答对了 '+data.first+' 题。'+(canSave?'积分、成就和进度保存在当前浏览器里。':'当前浏览器无法保存进度，关闭后会丢失。')+'</p>';
+ html+='</div><h3>星海远征通关次数</h3>'+worlds.slice(3).map((w,i)=>sub(w.name+' · '+lessons[i+3].map((v,k)=>v+' '+countBy(data,101+i,k)).join(' / '))).join('');
+ html+='<p>首次尝试就答对了 '+data.first+' 题。'+(canSave?'积分、成就和进度保存在当前浏览器里。':'当前浏览器无法保存进度，关闭后会丢失。')+'</p>';
  if(data.last)html+='<button class="go" id="last">回顾上一关</button>';
  else html+=ok();
  modal('我的积分',html)
 }
 function review(){
  const {cap,kind,round:r,number}=data.last;
- const rows=r.questions.map((q,i)=>'<li class="'+(q.miss.length?'retried':'')+'"><span>'+(i+1)+'.　'+expr(q)+'＝'+q.answer+'</span><small>'+(q.miss.length?'已订正':'首次答对')+'　+'+q.gain+'</small></li>');
- modal('答题回顾','<b>'+cap+' 以内 · '+modes[kind]+' · 第 '+number+' 关</b><ol class="equations">'+rows.join('')+'</ol>'+ok('看完啦'))
+ const rows=r.questions.map((q,i)=>'<li class="'+(q.miss.length?'retried':'')+'"><span>'+(i+1)+'.　'+answerLine(q)+'</span><small>'+(q.miss.length?'已订正':'首次答对')+'　+'+q.gain+'</small></li>');
+ modal('答题回顾','<b>'+(r.boss>=0?beasts[r.boss]:region(cap)+' · '+lesson(cap,kind))+' · 第 '+number+' 关</b><ol class="equations">'+rows.join('')+'</ol>'+ok('看完啦'))
 }
 function hintFlow(nums,reveal){
  let value=nums[0],out='<b>'+value+'</b>';
@@ -1622,6 +1884,9 @@ function hintFlow(nums,reveal){
 $("hint").onclick=()=>{if(!busy)showHint()};
 function showHint(reveal=false){
  const q=run().questions[run().index],nums=q.nums,[a,b,d]=nums;
+ if(q.rule||nums.length===4){
+  modal(reveal?'一起算一算':'小提示','<h3>'+taskText(q)+'</h3>'+sub(explanation(q))+(reveal?'<h3>'+answerLine(q)+'</h3>':'')+ok());return
+ }
  let html='<h3>'+expr(q)+'＝？</h3>',parts=stepsFor(q);
  if(d!==undefined){
   html+='<p>先算前两个数，再用算出的数'+(d>0?'加上':'减去')+Math.abs(d)+'。</p>';
@@ -1639,12 +1904,12 @@ function showHint(reveal=false){
   const arr=[a,...Array(steps).fill(Math.sign(b)*(Math.abs(b)>=10?10:1))];
   html+=hintFlow(arr,reveal)
  }
- if(reveal)html+='<h3>'+expr(q)+'＝'+q.answer+'</h3>';
+ if(reveal)html+='<h3>'+answerLine(q)+'</h3>';
  modal(reveal?'一起算一算':'小提示',html+ok('我来试试'))
 }
 function help(){
  modal('怎么玩',[
-  '<p>点星球进入地点地图，选择一座小岛，再点出发。每个地点首次通关点亮一座灯塔，点亮 12 座就能送飞碟回家。每关 10 道随机题，没有倒计时。每天签到能领积分。在奖励站用积分换卡，集齐同组 8 张能换火箭尾焰。</p>',
+  '<p>点星球进入地点地图，选择一座小岛，再点出发。每个地点首次通关点亮一座灯塔，点亮 12 座就能送飞碟回家。每关 10 题。每完成一颗启航星球的四个地点，就发现一颗新星球。左右滑动切换星域，航行日志可放大拖动。</p><p>每颗星球的三个守护战依次开放。每战 10 题，分别需要首答正确 6、7、8 题。训练场可以单独计时，所有模式共用每日题量。每天签到能领积分。在奖励站用积分换卡，集齐同组 8 张能换火箭尾焰。</p>',
   '<p>点答案星球，或按数字键 1、2、3 选择左、中、右。需要帮忙时，点小灯泡看提示。</p>',
   '<p>加减混合有 5 道加法和 5 道减法。连加减要从左往右算，例如 8＋7−3。</p>',
   '<p>20、50、100 以内的基础分依次是 3、5、7 分。加减混合每题加 2 分，连加减每题加 4 分。</p>',
@@ -1682,6 +1947,7 @@ function syncScreen(){updateIcon('full',full()?'shrink':'expand',full()?'退出�
 document.addEventListener('fullscreenchange',syncScreen);document.addEventListener('webkitfullscreenchange',syncScreen);
 addEventListener('keydown',e=>{
  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey||$('modal').open||busy)return;
+ if(view==='training'){if(e.key==='Escape')finishTraining(true);else if(['1','2','3'].includes(e.key))$('training').querySelectorAll('.pick')[Number(e.key)-1]?.click();return}
  if(e.key==='Escape'&&view!=='menu'){leaveMap();return}
  if(view==='game'){
   if(['1','2','3'].includes(e.key))$('answers').children[Number(e.key)-1].click();
@@ -1730,7 +1996,7 @@ function syncBar(){
 function achievements(group=0){
  if(!Number.isInteger(group))group=0;
  if(!medalImages.length)medalImages=badges.map((_,i)=>{try{return medal(i)}catch{return mapArt[3]}});
- const tabs=['闯关','挑战','签到与收藏'];
+ const tabs=['闯关','挑战','签到与收藏','守护者','训练场','成长','探索'];
  const nav=tabs.map((name,i)=>{
   let n=data.awards.filter(a=>Math.floor(a/6)===i).length;
   return action('badge:'+i,name+' '+n+'/6',i===group?'active':'')
@@ -1738,9 +2004,9 @@ function achievements(group=0){
  const items=badges.map(([name,desc],i)=>{
   if(Math.floor(i/6)!==group)return '';
   const on=data.awards.includes(i),[measure,goal]=meters[i],done=on?goal:Math.min(goal,measure(data));
-  return '<div class="badge '+(on?'':'locked')+'"><img alt="" src="'+medalImages[i]+'"><span>'+name+'</span><small>'+desc+'</small><progress value="'+done+'" max="'+goal+'"></progress><small>'+(on?'✓ 已获得':done+' / '+goal)+'</small></div>'
+  return '<div class="badge '+(on?'':'locked')+'"><img alt="" src="'+medalImages[i]+'"><span>'+name+'</span><small>'+desc+'</small><progress value="'+done+'" max="'+goal+'"></progress><small>'+(on?'✓ '+(data.medalDays[i]||'已获得'):done+' / '+goal)+'</small></div>'
  }).join('');
- modal('我的成就 · '+data.awards.length+' / '+badges.length,goldEntry()+'<div class="tabs">'+nav+'</div><div class="grid medals">'+items+'</div>'+ok('继续探险'),true)
+ modal('我的成就 · '+data.awards.length+' / '+badges.length,goldEntry()+'<div class="tabs badgeTabs">'+nav+'</div><div class="grid medals">'+items+'</div>'+ok('继续探险'),true)
 }
 function checkPanel(result){
  const n=data.dates.length-data.madeUp.length,done=data.dates.includes(localDay()),first=7*Math.floor((n-Number(done))/7);
@@ -1871,7 +2137,8 @@ function parents(msg=''){
  modal('家长设置',actions(action('backup','存档迁移 · 导出与导入','mint'))+(msg?'<div class="won">'+msg+'</div>':'')+
   '<form id="prefs"><div class="practicePanel"><label>每日答题上限<select name="practiceLimit">'+rounds+'</select></label>'+
   (max&&max!==Infinity?'<progress max="'+max+'" value="'+used+'"></progress>':'')+
-  sub('今天已答 '+used+' 题。每次 10 题，闯关和卡背共用。当天订正不重复计数，每天零点恢复。')+'</div>'+
+  sub('今天已答 '+used+' 题。每次 10 题，闯关、守护战、训练和卡背共用。当天订正不重复计数，每天零点恢复。')+'</div>'+
+  '<label>开放全部新星球<input type="checkbox" name="allPlanets" '+(data.settings.allPlanets?'checked':'')+'></label>'+
   '<label>每日兑换上限<select name="limit">'+options+'</select></label>'+
   '<label>允许兑换盲盒<input type="checkbox" name="blind" '+(blind?'checked':'')+'></label>'+
   '<label>亲子心愿券<input type="text" name="wish" placeholder="如 一起烤饼干" maxlength="24" value="'+esc(wish)+'"></label>'+
@@ -1888,8 +2155,8 @@ function parents(msg=''){
  $('prefs').onsubmit=e=>{
   e.preventDefault();if(!verified)return;
   const f=new FormData(e.target);
-  data.settings={practiceLimit:Number(f.get('practiceLimit')),limit:Number(f.get('limit')),blind:f.has('blind'),wish:f.get('wish').trim(),cost:Number(f.get('price'))};
-  save();updatePractice();parents(canSave?'设置已保存':'仅本次打开有效，浏览器无法保存')
+  data.settings={allPlanets:f.has('allPlanets'),practiceLimit:Number(f.get('practiceLimit')),limit:Number(f.get('limit')),blind:f.has('blind'),wish:f.get('wish').trim(),cost:Number(f.get('price'))};
+  save();refresh();parents(canSave?'设置已保存':'仅本次打开有效，浏览器无法保存')
  }
 }
 function clearPanel(scope){
@@ -1900,7 +2167,7 @@ function clearPanel(scope){
  $('reset').onsubmit=e=>{
   e.preventDefault();if(!verified)return;
   if(e.target.elements[0].value!==word){$('formError').textContent='请准确输入「'+word+'」';return}
-  if(all)try{localStorage.removeItem(previousSave)}catch{} data=clearData(data,scope);save();menu();parents(all?'已重置全部记录':'已清空可用积分')
+  if(all)try{localStorage.removeItem(legacyKey);localStorage.removeItem(previousSave)}catch{} data=clearData(data,scope);save();menu();parents(all?'已重置全部记录':'已清空可用积分')
  }
 }
 $('parent').onclick=gate;
@@ -1935,7 +2202,7 @@ $('contents').addEventListener('click',e=>{
    const old=earnedFriends(data),r=checkIn(data);if(r)r.friends=earnedFriends(data).filter(i=>!old.includes(i));if(r){save();sound(659,784,1047)}
    checkPanel(r);break
   }
-  case 'visit':close();visit(ranges[n]);break;
+  case 'visit':close();visit(sectors[n]);break;
   case 'shop':shop(n||0);break;
   case 'group':gallery=n;shop(1);break;
   case 'card':showCard(n);break;
@@ -2047,19 +2314,19 @@ function checkBackup(raw){
   if(typeof v==='string'&&!['name','wish','label'].includes(key))requireValid(!/[<>]/.test(v));
   return v
  });
- requireValid(file.format===saveKey&&file.version===1);
+ requireValid(file.format===saveKey&&[1,2].includes(file.version));
  const s=file.state, int=n=>Number.isSafeInteger(n)&&n>=0;
  const dict=o=>o&&typeof o==='object'&&!Array.isArray(o);
  const ids=(a,max)=>Array.isArray(a)&&a.every(i=>int(i)&&i<max);
  const date=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)&&dayShift(d,0)===d;
  const map=(o,fn)=>dict(o)&&Object.entries(o).every(([k,v])=>fn(k,v));
- const stage=k=>/^(20|50|100)_[0-3]$/.test(k);
+ const stage=k=>/^(20|50|100|101|102|103)_[0-3]$/.test(k);
  function round(r,end){
-  return dict(r)&&int(r.index)&&(end?r.index===10:r.index<10)&&['points','first','best','streak'].every(k=>int(r[k]))&&ids(r.awards,badges.length)&&Array.isArray(r.questions)&&r.questions.length===10&&r.questions.every(q=>Array.isArray(q.nums)&&[2,3].includes(q.nums.length)&&q.nums.every(Number.isSafeInteger)&&q.nums.slice(1).every(n=>n!==0)&&q.nums.reduce((a,b)=>a+b)===q.answer&&ids(q.options,101)&&q.options.includes(q.answer)&&ids(q.miss,101)&&(!q.attemptDay||date(q.attemptDay)))
+  return dict(r)&&int(r.index)&&(end?r.index===10:r.index<10)&&['points','first','best','streak'].every(k=>int(r[k]))&&ids(r.awards,badges.length)&&Array.isArray(r.questions)&&r.questions.length===10&&r.questions.every(q=>Array.isArray(q.nums)&&[2,3,4].includes(q.nums.length)&&q.nums.every(Number.isSafeInteger)&&q.nums.slice(1).every(n=>n!==0)&&(q.rule===2?q.answer===2*q.nums[2]-q.nums[1]:q.nums.reduce((a,b)=>a+b)===q.answer)&&ids(q.options,101)&&q.options.includes(correctValue(q))&&(!q.rule||ids([q.rule],4))&&(!q.mode||ids([q.mode],4))&&ids(q.miss,101)&&(!q.attemptDay||date(q.attemptDay)))
  }
- requireValid(dict(s)&&ranges.includes(s.cap)&&ids([s.kind],4)&&['balance','total','solved','complete','first','best','energy','makeupCards'].every(k=>int(s[k])));
- requireValid(map(s.runs,(k,v)=>stage(k)&&round(v,false))&&map(s.clears,(k,v)=>stage(k)&&int(v)));
- requireValid(!s.last||(ranges.includes(s.last.cap)&&ids([s.last.kind],4)&&int(s.last.number)&&round(s.last.round,true)));
+ requireValid(dict(s)&&sectors.includes(s.cap)&&ids([s.kind],4)&&['balance','total','solved','complete','first','best','energy','makeupCards'].every(k=>int(s[k])));
+ requireValid(map(s.runs,(k,v)=>(stage(k)||/^guardian_([0-9]|1[0-7])$/.test(k))&&round(v,false))&&map(s.clears,(k,v)=>stage(k)&&int(v)));
+ requireValid(!s.last||(sectors.includes(s.last.cap)&&ids([s.last.kind],4)&&int(s.last.number)&&round(s.last.round,true)));
  requireValid(ids(s.collection,24)&&ids(s.stamps,24)&&ids(s.awards,badges.length)&&ids([s.trail],4)&&Array.isArray(s.unlockedTrails));
  requireValid([s.dates,s.madeUp].every(a=>Array.isArray(a)&&a.every(date))&&(!s.lastPurchase||date(s.lastPurchase)));
  requireValid([s.usage,s.redemptions].every(o=>map(o,(k,v)=>date(k)&&int(v)))&&map(s.storyProgress,(k,v)=>ids([Number(k)],24)&&ids(v.miss,103)));
@@ -2068,19 +2335,26 @@ function checkBackup(raw){
  requireValid(!s.profile||(typeof s.profile.name==='string'&&int(s.profile.age)&&ids([s.profile.avatar],4)));
  requireValid(Array.isArray(s.log)&&s.log.every(l=>date(l.day)&&typeof l.label==='string'&&Number.isSafeInteger(l.change)));
  requireValid(Array.isArray(s.tickets)&&s.tickets.every(t=>date(t.day)&&typeof t.name==='string'&&int(t.cost)&&(!t.used||date(t.used))));
- return upgrade(s)
+ if(file.version===2){
+  requireValid(ids(s.victories,18)&&new Set(s.victories).size===s.victories.length);
+  requireValid(map(s.battles,(k,v)=>ids([+k],18)&&int(v))&&map(s.records,(k,v)=>int(v)));
+  requireValid(map(s.medalDays,(k,v)=>date(v))&&dict(s.growth)&&Object.keys(expeditionState({}).growth).every(k=>int(s.growth[k])));
+ }else{
+  for(const k of ['growth','records','battles','victories','medalDays'])delete s[k]
+ }
+ upgrade(s);unlock(s);return s
 }
 function saveSummary(s){
- return sub(esc(s.profile?.name||'小宇航员')+' · 可用 '+s.balance+' 分 · 通关 '+s.complete+' 次<br>签到 '+s.dates.length+' 天 · 闪卡 '+s.collection.length+' 张 · 伙伴 '+earnedFriends(s).length+' 张')
+ return sub(esc(s.profile?.name||'小宇航员')+' · 可用 '+s.balance+' 分 · 通关 '+s.complete+' 次 · 守护兽 '+s.victories.length+' 位<br>签到 '+s.dates.length+' 天 · 闪卡 '+s.collection.length+' 张 · 伙伴 '+earnedFriends(s).length+' 张')
 }
-function pack(s){return JSON.stringify({format:saveKey,version:1,state:s})}
+function pack(s){return JSON.stringify({format:saveKey,version:2,state:s})}
 function backupPanel(message=''){
  if(!verified)return;
- let previous=false;
- try{previous=!!localStorage.getItem(previousSave)}catch{}
+ let previous=false,legacy=false;
+ try{legacy=!!localStorage.getItem(legacyKey);previous=!!localStorage.getItem(previousSave)}catch{}
  modal('存档迁移',message+saveSummary(data)+actions(action('downloadSave','导出存档','gold'),action('loadSave','导入存档','mint'))+
  '<input type="file" id="saveFile" hidden>'+sub('在原网址导出 JSON 文件，在新网址导入。文件包含个人档案和家长设置，请妥善保管。')+
- (previous?actions(action('undoImport','恢复上次导入前的存档')):'')+actions(action('parents','返回家长设置')));
+ (legacy?actions(action('legacy','查看升级前的存档')):'')+(previous?actions(action('undoImport','恢复上次导入前的存档')):'')+actions(action('parents','返回家长设置')));
  $('saveFile').onchange=async e=>{
   const input=e.target,f=input.files[0];if(!f)return;
   try{
@@ -2101,7 +2375,7 @@ function previewSave(raw){
    localStorage.setItem(previousSave,pack(data));
    localStorage.setItem(saveKey,JSON.stringify(next))
   }catch{return backupPanel(sub('浏览器无法保存，请检查可用空间。'))}
-  data=next;canSave=true;syncSound();menu();close();toast('存档已恢复')
+  data=next;pageIndex=Number(data.cap>100);canSave=true;syncSound();menu();close();toast('存档已恢复')
  }
 }
 $('contents').addEventListener('click',e=>{
@@ -2109,6 +2383,7 @@ $('contents').addEventListener('click',e=>{
  switch(e.target.closest('[data-act]')?.dataset.act){
   case 'backup':backupPanel();break;
   case 'loadSave':$('saveFile').click();break;
+  case 'legacy':previewSave(localStorage.getItem(legacyKey));break;
   case 'undoImport':previewSave(localStorage.getItem(previousSave));break;
   case 'downloadSave':{
    const a=document.createElement('a');
@@ -2117,6 +2392,210 @@ $('contents').addEventListener('click',e=>{
    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);break
   }
  }
+});
+
+const beastImg=id=>'<img class="beast" alt="" src="'+expeditionArt[16+id]+'">';
+function lockedPlanet(p){
+ modal('星云还没散开',sub('启航星域中，点亮任意 '+(p-2)+' 颗星球的全部灯塔，就能发现'+worlds[p].name+'。')+actions(action('zone:0','返回启航星域','gold')))
+}
+function changeZone(i){
+ if(busy)return;
+ pageIndex=i;wake();sound(440,587,784);menu()
+}
+function navigation(home,p){
+ $('guardBtn').hidden=home;
+ $('navRow').hidden=!home;
+ $('chartSwitch').textContent=pageIndex?'‹ 启航星域':'星海远征 ›';
+ $('chartSwitch').onclick=()=>changeZone(1-pageIndex);
+ $('trainingBtn').onclick=trainingMenu;
+ if(home&&pageIndex===0&&ranges.some(c=>lights(c)===4))$('chartSwitch').textContent='星海远征 ›';
+ if(home){
+  const [dest]=destination(),j=planetOf(dest);
+  if(!discovered(data,j)){
+   $('launch').textContent='查看解锁条件';$('launch').onclick=()=>lockedPlanet(j)
+  }else if(discovered(data,p)&&data.cap===dest&&lights(dest)===4&&!data.victories.includes(p*3+2)){
+   $('caption').textContent=worlds[p].name+'发来求救信号，快去救出守护兽！';
+   $('launch').textContent=worlds[p].name+' · 守护战';$('launch').onclick=()=>{visit(dest);guardianMenu()}
+  }
+  return
+ }
+ const cleared=data.victories.filter(id=>Math.floor(id/3)===p).length;
+ $('guardBtn').innerHTML=beastImg(p*3+Math.min(cleared,2))+'<span>守护战 '+(lights(data.cap)===4?cleared+'/3':'未开启')+'</span>';
+ $('guardBtn').onclick=()=>guardianMenu()
+}
+let swipeX;
+$('menu').addEventListener('touchstart',e=>{swipeX=e.touches[0].clientX},{passive:true});
+$('menu').addEventListener('touchend',e=>{
+ if(view!=='menu'||swipeX==null)return;
+ const dx=e.changedTouches[0].clientX-swipeX;
+ if(Math.abs(dx)>65)changeZone(dx<0?1:0);swipeX=null
+},{passive:true});
+function journal(){
+ const first=ranges.every(c=>lights(c)===4),all=data.victories.length===18;
+ const log=worlds.map((w,p)=>{
+  const open=discovered(data,p),done=data.victories.filter(id=>Math.floor(id/3)===p).length;
+  const x=[16,49,82,82,49,16][p],y=[29,21,29,71,79,71][p];
+  return '<button style="left:'+x+'%;top:'+y+'%" class="mapNode '+(open?'':'fog')+'" data-act="visit:'+p+'"><img class="'+(p>=3?'beast':'')+'" src="'+(p>=3?expeditionArt[p-3]:mapArt[p])+'"><b>'+w.name+'</b><small>'+(open?'★ '+lights(sectors[p])+'/4　守护 '+done+'/3':'未发现')+'</small></button>'
+ }).join('');
+ modal(all?'星海守护者':'星海航行日志',sub(all?'十八位伙伴齐聚，六颗星球重新连成了光之航线！':first?'飞碟到家了！新的求救信号来自遥远的星海。':'点亮启航星域的 12 座灯塔，帮飞碟找到回家的路。')+
+ '<div id="atlas"><div id="strip"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M16 29 Q36 14 49 21 T82 29 Q100 50 82 71 Q65 86 49 79 T16 71"/></svg>'+log+'</div></div>'+
+ actions(action('zoom','放大星图','mint'),action('tribute','守护纪念册','gold'))+sub('点星球降落 · 放大后可拖动星图'),true);
+ let drag;
+ const atlas=$('atlas');
+ atlas.onpointerdown=e=>{if(e.pointerType==='mouse')drag=[e.clientX,e.clientY,atlas.scrollLeft,atlas.scrollTop]};
+ atlas.onpointermove=e=>{
+  if(!drag||!e.buttons)return;
+  if(hypot(e.clientX-drag[0],e.clientY-drag[1])>6){atlas.setPointerCapture(e.pointerId);atlas.scrollTo(drag[2]+drag[0]-e.clientX,drag[3]+drag[1]-e.clientY)}
+ };
+ atlas.onpointerup=()=>drag=null
+}
+function tribute(){
+ const html=worlds.map((w,p)=>'<div class="keepsake"><b>'+w.name+'</b>'+[0,1,2].map(k=>'<div class="'+(data.victories.includes(3*p+k)?'':'fog')+'">'+beastImg(3*p+k)+'<small>'+['纪念章','星翼贴纸','守护勋章'][k]+'</small></div>').join('')+'</div>').join('');
+ modal('守护纪念册 · '+data.victories.length+'/18',sub('每颗星球第二场首胜会为火箭装上这颗星球的星翼。')+html+actions(action('atlas','返回星图')),true)
+}
+function guardianMenu(){
+ const p=planetOf(data.cap),lit=lights(data.cap);
+ const cells=[0,1,2].map(k=>{
+  const id=p*3+k,won=data.victories.includes(id),open=bossOpen(data,id),r=data.runs[starKey(id)];
+  return '<section class="beastTile '+(open?'':'sealed')+'">'+beastImg(id)+'<h3>'+beasts[id]+'</h3><b>'+need[k]+' / 10 题首答正确</b><small>'+(won?'已救出 · '+['纪念章','星翼贴纸','守护勋章'][k]:'首次通过 +'+bounty[k]+' 分')+'</small>'+action('fight:'+id,open?(r?'继续 '+r.index+'/10':won?'再挑战':'开始守护'):k?'先过第 '+k+' 战':'还差 '+(4-lit)+' 站',won?'mint':'gold',!open)+'</section>'
+ }).join('');
+ modal(worlds[p].name+' · 守护战',sub(lit<4?'先点亮本星球的 4 座灯塔，再依次救出守护兽。':'星云困住了守护兽。每战 10 题，混合本站四种题型，订正也能继续。')+'<div class="beastGrid">'+cells+'</div>'+actions(action('tribute','守护纪念册'),action('close','回到星球')),true)
+}
+function renderGuardian(r){
+ $('guardian').innerHTML=beastImg(boss)+'<div><strong>'+beasts[boss]+'</strong><progress max="'+need[boss%3]+'" value="'+r.first+'"></progress><small>净化星云 · 首答正确 '+r.first+' / '+need[boss%3]+'</small></div>'
+}
+let shot;
+function beam(r,right){
+ renderGuardian(r);
+ const target=$('guardian').firstElementChild;
+ if(!right){target.animate?.([{rotate:'-7deg'},{rotate:'8deg'},{rotate:'0deg'}],{duration:430});return}
+ const b=target.getBoundingClientRect(),triple=r.streak>0&&r.streak%3===0;
+ shot={start:performance.now(),x:b.x+b.width/2,y:b.y+b.height/2,triple};
+ target.animate?.([{scale:1},{scale:triple?1.28:1.13,filter:'brightness(1.6)'},{scale:1}],{delay:300,duration:520});
+ if(triple)sound(784,988,1319,1568)
+}
+function drawBeam(now){
+ if(!shot)return;
+ const {start,x,y,triple}=shot,p=(now-start)/420;
+ if(p>=1){party(x,y,triple?76:27);shot=null;return}
+ const color=triple?'#ffd14a':'#75faff';
+ for(const offset of triple?[-1,0,1]:[0]){
+  const xx=mix(W/2,x,p)+offset*W*.11*sin(p*Math.PI),yy=mix(.85*H,y,p);
+  halo(xx,yy,34,color+'ca');roughStar(xx,yy,11,color,p*6)
+ }
+}
+function battleOutcome(r){
+ const k=boss%3;
+ $('resultTitle').textContent=r.won?'守护成功！':'再试一次就更近了';
+ $('resultSub').textContent=beasts[boss]+' · 首答正确 '+r.first+' / 10';
+ $('outcome').textContent=r.won?cures[boss]+(r.bonus?' 获得'+['纪念章','星翼贴纸','守护勋章'][k]+'，含首胜 '+r.bonus+' 分。':''):'还差 '+(need[k]-r.first)+' 道首答正确。点答题回顾，看看哪些题可以再练练。';
+ $('next').textContent='守护星图'
+}
+$('contents').addEventListener('click',e=>{
+ const el=e.target.closest('[data-act]');if(!el||el.disabled)return;
+ const [op,str]=el.dataset.act.split(':'),id=Number(str);
+ if(op==='zone'){close();changeZone(id)}
+ if(op==='zoom')el.textContent=$('strip').classList.toggle('large')?'缩小星图':'放大星图';
+ if(op==='tribute')tribute();
+ if(op==='atlas')journal();
+ if(op==='fight'&&bossOpen(data,id)&&Math.floor(id/3)===planetOf(data.cap)){
+  close();boss=id;
+  if(!canAnswer(data,currentQuestion())){boss=-1;rest();return}
+  begin()
+ }
+});
+
+const eventsList=['极速穿梭','完美飞行','陨石防御'];
+const descriptions=['在时间内尽量多答对，每题前进 100 公里。','连续答对 10 题，记录最快用时。答错会重新累计连对。','在陨石落地前选出答案。每击碎一颗，下一颗飞得更快。'];
+let race=null,trainingMode=0,practiceCap=20,practiceMode=2,seconds=60,quiet=false;
+const trialKey=()=>[trainingMode,practiceCap,practiceMode,trainingMode===1?0:seconds].join('_');
+const formatBest=(v,m)=>m===1?(v/1000).toFixed(1)+' 秒':v+' 题';
+function trainingMenu(){
+ const select=(id,values,labels,value)=>'<select aria-label="'+id+'" id="'+id+'">'+values.map((v,i)=>'<option value="'+v+'" '+(v===value?'selected':'')+'>'+labels[i]+'</option>').join('')+'</select>';
+ const best=data.records[trialKey()];
+ modal('星际训练场','<img class="raceCup beast" src="'+expeditionArt[3]+'"><div class="tabs">'+eventsList.map((v,i)=>action('trial:'+i,v,i===trainingMode?'active':'')).join('')+'</div>'+
+ sub(descriptions[trainingMode])+'<div id="raceSettings">'+select('范围',ranges,topics,practiceCap)+select('题型',[0,1,2,3],modes,practiceMode)+(trainingMode===1?'':select('时长',[60,90,120],['60 秒','90 秒','120 秒'],seconds))+'</div>'+
+ '<label><input id="quiet" type="checkbox" '+(quiet?'checked':'')+'> 隐藏计时</label>'+
+ sub('个人最佳 · '+(best?formatBest(best,trainingMode):'等待首次完成'))+sub('训练计入每日题量，只记录成绩，不扣分。切到后台会暂停。')+actions(action('goTrial',allowance(data).left?'开始训练':'今天已休息','gold',!allowance(data).left)));
+ for(const id of ['范围','题型','时长'])if($(id))$(id).onchange=()=>{
+  practiceCap=+$('范围').value;practiceMode=+$('题型').value;if($('时长'))seconds=+$('时长').value;trainingMenu()
+ };
+ $('quiet').onchange=e=>quiet=e.target.checked
+}
+function startTraining(){
+ if(!allowance(data).left||race)return;
+ close();setView('training');wake();sound(392,523,784);
+ race={key:trialKey(),mode:trainingMode,elapsed:0,prev:performance.now(),total:0,hits:0,row:0,peak:0,pool:[],errors:[]};
+ $('training').innerHTML='<div class="racePanel"><div class="raceHeader"><b>'+eventsList[trainingMode]+'</b><span id="raceTime"></span></div><div class="lane"><div id="runner"></div></div><div id="raceInfo"></div><div id="raceTask" class="paper"></div><div id="choices"></div><strong id="raceFeedback">选出正确的答案</strong><button class="act" id="stopTrial">结束训练</button></div>';
+ $('stopTrial').onclick=()=>finishTraining(true);
+ $('runner').className=trainingMode===2?'rock':'jet';
+ if(trainingMode!==2){const jet=ships[0];if(jet){const mini=document.createElement("canvas");mini.width=mini.height=200;mini.getContext("2d").drawImage(jet,0,0,200,200);$("runner").append(mini)}else $("runner").textContent="🚀"}
+ trialTask();race.frame=requestAnimationFrame(trialTick)
+}
+function trialTask(){
+ const a=race;
+ if(!a.pool.length)a.pool=makeRound(practiceCap,practiceMode).questions;
+ const q=a.pool.pop();a.q=q;a.start=a.elapsed;a.drop=Math.max(4200,14500-600*a.hits);
+ $('raceTask').textContent=taskText(q);
+ $('raceInfo').textContent=['飞行 '+a.hits*100+' 公里','连对 '+a.row+' / 10','击碎 '+a.hits+' 颗'][a.mode]+'　·　答对 '+a.hits+' / '+a.total;
+ $('choices').replaceChildren(...q.options.map(v=>{
+  const b=document.createElement('button');b.className='pick';b.textContent=v;b.onclick=()=>trialPick(a,q,v);return b
+ }))
+}
+function trialClock(now){
+ const a=race;
+ if(!a)return false;
+ a.elapsed+=Math.max(0,now-a.prev);a.prev=now;
+ const remain=seconds*1000-a.elapsed,progress=a.mode===2?(a.elapsed-a.start)/a.drop:a.mode===1?a.row/10:a.hits%10/10;
+ if(a.mode!==1&&(remain<=0||a.mode===2&&progress>=1)){finishTraining(false);return false}
+ $('raceTime').textContent=quiet?'':a.mode===1?(a.elapsed/1000).toFixed(1)+' 秒':Math.ceil(remain/1000)+' 秒';
+ $('runner').style.left=(progress*90)+'%';
+ return true
+}
+function trialTick(now){
+ if(!race)return;
+ if(document.hidden||$('modal').open)race.prev=now;
+ else if(!trialClock(now))return;
+ race.frame=requestAnimationFrame(trialTick)
+}
+function trialPick(a,q,v){
+ if(a!==race||a.q!==q||$('modal').open||a.delay||!trialClock(performance.now()))return;
+ if(!startQuestion(data,q,localDay())){finishTraining(false);return}
+ a.total++;
+ const right=v===q.answer;
+ if(right){a.hits++;a.row++;a.peak=Math.max(a.peak,a.row);sound(659,988)}
+ else{a.row=0;a.errors.push(answerLine(q));sound(294,220)}
+ $('raceFeedback').textContent=right?'答对了！':answerLine(q);
+ if(a.mode===2&&right){data.growth.rocks++;const box=$('runner').getBoundingClientRect();party(box.x+box.width/2,box.y+box.height/2,22)}
+ save();
+ if(!allowance(data).left||a.mode===1&&a.row===10){finishTraining(false);return}
+ a.delay=setTimeout(()=>{if(a!==race)return;a.delay=null;trialTask()},right?200:650)
+}
+function finishTraining(abort){
+ const a=race;if(!a)return;race=null;
+ cancelAnimationFrame(a.frame);clearTimeout(a.delay);menu();
+ if(!a.total&&abort){trainingMenu();return}
+ const finished=a.total>0&&!abort&&(a.mode!==1||a.row===10),old=data.records[a.key];
+ const value=a.mode===1?Math.max(1,Math.round(a.elapsed)):a.hits;
+ const improved=finished&&value>0&&(!old||(a.mode===1?value<old:value>old));
+ if(finished){
+  data.growth.races++;
+  if(!a.mode)data.growth.speed=Math.max(data.growth.speed,a.hits);
+  if(a.mode===1)data.growth.perfect++;
+  if(improved){if(old)data.growth.records++;data.records[a.key]=value}
+ }
+ const won=unlock(data);save();
+ const caption=a.mode===0?'飞行 '+a.hits*100+' 公里':a.mode===1?'最多连对 '+a.peak+' 题':'击碎 '+a.hits+' 颗陨石';
+ modal(improved&&old?'刷新个人纪录！':'训练日志','<h3>'+caption+'</h3>'+sub('答对 '+a.hits+' / '+a.total+' 题 · 正确率 '+Math.round(100*a.hits/Math.max(1,a.total))+'% · 用时 '+(a.elapsed/1000).toFixed(1)+' 秒')+
+ sub((finished?'':'本次未完成 · ')+(old?'原纪录 '+formatBest(old,a.mode)+'　':'')+(data.records[a.key]?'最佳 '+formatBest(data.records[a.key],a.mode):''))+
+ (a.errors.length?'<details><summary>再看看这 '+a.errors.length+' 题</summary>'+a.errors.join('<br>')+'</details>':'')+prize(won)+actions(action('close','回星图'),action('trial:'+a.mode,'训练场','mint')))
+}
+document.addEventListener('visibilitychange',()=>{if(race)race.prev=performance.now()});
+$('contents').addEventListener('click',e=>{
+ const el=e.target.closest('[data-act]');if(!el||el.disabled)return;
+ const [op,n]=el.dataset.act.split(':');
+ if(op==='trial'){trainingMode=Number(n);trainingMenu()}
+ if(op==='goTrial')startTraining()
 });
 
 init();</script>
