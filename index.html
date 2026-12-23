@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#101840">
-<title>太空口算 2.0 · 星海远征</title>
+<title>太空口算 2.1 · 银河收藏</title>
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
 :root{--ink:#18224f;--cream:#fff9e7;--yellow:#ffdb53;--pad:clamp(12px,2.1vw,40px);--btn:clamp(40px,6dvh,68px);--size:min(21.2vw,26.2dvh);--gap:calc(.28 * var(--size));--label:clamp(16px,2.6dvh,30px);--font:"PingFang SC","Microsoft YaHei","Heiti SC",sans-serif}
 body{margin:0;overflow:hidden;background:#131747;color:var(--cream);font:800 18px var(--font)}
@@ -418,6 +418,47 @@ button:active:not(:disabled){filter:brightness(.92)}
 [data-act=friends]{margin:.5em auto}
 .makeDays{display:grid;grid-template-columns:1fr 1fr;gap:.55em;margin:1em auto}.makeDays .act{padding:.3em;font-size:.9em}#grant{display:flex;align-items:center;justify-content:center;gap:.4em}#grant button{white-space:nowrap}#grant input{max-width:45%}
 .drawStatus{display:flex;justify-content:center;gap:.5em;margin:.9em auto .2em;font-size:.86em}.drawStatus span{background:#eee1ff;color:#662795;border-radius:2em;padding:.35em .7em}.drawStatus span+span{background:#ffe7a1;color:#754307}
+
+/* 2.1 银河收藏 */
+.packGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.83em;margin:1.1em 0}
+.packCover{position:relative;isolation:isolate;overflow:hidden;display:flex;justify-content:flex-start;align-items:flex-end;text-align:left;min-height:7.5em;height:min(22dvh,11.3em);padding:.85em;border-radius:1em;color:#fff;box-shadow:0 .19em #252657,0 .35em .72em #28235833;background:#193764}
+.packCover img,.packCover:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 37%;z-index:-2}
+.packCover:after{content:'';z-index:-1;background:linear-gradient(transparent 32%,#060d35f5 100%)}
+.packCover b{font-size:1.1em;text-shadow:0 2px 4px #041331}
+.packCover small{position:absolute;right:.65em;top:.65em;background:#10173ace;color:#fff1b5;padding:.25em .65em;border-radius:2em}
+.packCover i{position:absolute;left:0;bottom:0;height:.31em;background:#81f8dd}
+.packCover:hover{filter:brightness(1.09)}
+.sealed img{filter:grayscale(1);opacity:.68}
+.sealedPreview{display:flex;justify-content:center;margin:1em}
+.sealedPreview button{width:17em}
+.albumHead{display:flex;align-items:center;justify-content:space-between;gap:.4em;margin:.8em auto}
+#modal #drawPack{width:85%;max-width:16em;font-size:1em;text-align:center;margin-bottom:.22em}
+.skyNote{padding:.62em 1em;color:#1a4675;background:#dcecf9;border-radius:.84em;font-size:.9em;line-height:1.5}
+#flightPreview{background:radial-gradient(ellipse at 36% 60%,#514080,#09153f);border-radius:1em;margin:.8em auto}
+#flightPreview canvas{display:block;width:100%;max-height:24dvh;object-fit:contain}
+.trailPicks{display:flex;flex-wrap:wrap;gap:.65em;justify-content:center}
+.trailPicks .act{font-size:.82em}
+.frame b{white-space:nowrap}
+.frame b:before,.frame b:after{flex-shrink:1;min-width:0}
+@media(max-width:670px){
+ .packGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.68em}
+ .packCover{height:15dvh;min-height:6em;padding:.7em .48em}
+ .packCover b{font-size:.94em}
+ .albumHead{font-size:.86em}
+ .albumHead .act{padding:.45em .7em;flex-shrink:0}
+}
+#modal:has(.albumHead){padding-block:1.1em}
+#modal:has(.albumHead) #heading{font-size:1.25em;margin-bottom:.2em}
+.albumHead{margin:.45em auto .75em}
+@media(min-width:721px){
+ .albumHead+.gallery{max-width:75dvh;margin:auto}
+ .albumHead+.gallery+.row{margin-top:.68em}
+ .albumHead+.gallery small{margin-top:.36em}
+}
+@media(max-width:480px){
+ .packCover b{font-size:clamp(11px,3.45vw,15px)}
+ #modal #drawPack{width:100%;max-width:100%;padding:.4em .16em}
+}
 #menu{--diam:min(22vw,29dvh);--letter:clamp(14px,min(2vw,2.85dvh),32px);font-size:var(--letter)}
 #menu.local{--diam:min(17vw,21dvh)}
 #menu.local h1{clip-path:none;width:100%;height:auto;top:13%;transform:translateY(-50%);font-size:1.8em;margin:0;color:var(--accent);letter-spacing:.05em;text-shadow:0 3px #0c1447,0 0 1em var(--accent)}
@@ -680,7 +721,7 @@ button:active:not(:disabled){filter:brightness(.92)}
 <button id="closeBtn" aria-label="关闭"><svg><use href="#close"/></svg></button>
 <h2 id="heading"></h2><div id="contents"></div>
 </dialog>
-<script>const {textures,cardArt,avatars,mapArt,friendsArt,expeditionArt}={"expeditionArt":["images/expeditionArt0.png","images/expeditionArt1.png","images/expeditionArt2.png","images/expeditionArt3.png","images/expeditionArt4.png","images/expeditionArt5.png","images/expeditionArt6.png","images/expeditionArt7.png","images/expeditionArt8.png","images/expeditionArt9.png","images/expeditionArt10.png","images/expeditionArt11.png","images/expeditionArt12.png","images/expeditionArt13.png","images/expeditionArt14.png","images/expeditionArt15.png","images/expeditionArt16.png","images/expeditionArt17.png","images/expeditionArt18.png","images/expeditionArt19.png","images/expeditionArt20.png","images/expeditionArt21.png","images/expeditionArt22.png","images/expeditionArt23.png","images/expeditionArt24.png","images/expeditionArt25.png","images/expeditionArt26.png","images/expeditionArt27.png","images/expeditionArt28.png","images/expeditionArt29.png","images/expeditionArt30.png","images/expeditionArt31.png","images/expeditionArt32.png","images/expeditionArt33.png"],"friendsArt":["images/friendsArt0.jpg","images/friendsArt1.jpg","images/friendsArt2.jpg","images/friendsArt3.jpg","images/friendsArt4.jpg","images/friendsArt5.jpg","images/friendsArt6.jpg","images/friendsArt7.jpg","images/friendsArt8.jpg","images/friendsArt9.jpg"],"mapArt":["images/mapArt0.png","images/mapArt1.png","images/mapArt2.png","images/mapArt3.png","images/mapArt4.png","images/mapArt5.png","images/mapArt6.png","images/mapArt7.png","images/mapArt8.png","images/mapArt9.png","images/mapArt10.png","images/mapArt11.png","images/mapArt12.png","images/mapArt13.png","images/mapArt14.png","images/mapArt15.png"],"avatars":"images/avatars.jpg","textures":["images/textures0.jpg","images/textures1.jpg"],"cardArt":["images/cardArt0.jpg","images/cardArt1.jpg","images/cardArt2.jpg","images/cardArt3.jpg","images/cardArt4.jpg","images/cardArt5.jpg","images/cardArt6.jpg","images/cardArt7.jpg","images/cardArt8.jpg","images/cardArt9.jpg","images/cardArt10.jpg","images/cardArt11.jpg","images/cardArt12.jpg","images/cardArt13.jpg","images/cardArt14.jpg","images/cardArt15.jpg","images/cardArt16.jpg","images/cardArt17.jpg","images/cardArt18.jpg","images/cardArt19.jpg","images/cardArt20.jpg","images/cardArt21.jpg","images/cardArt22.jpg","images/cardArt23.jpg"]};
+<script>const {textures,cardArt,avatars,mapArt,friendsArt,expeditionArt}={"expeditionArt":["images/expeditionArt0.png","images/expeditionArt1.png","images/expeditionArt2.png","images/expeditionArt3.png","images/expeditionArt4.png","images/expeditionArt5.png","images/expeditionArt6.png","images/expeditionArt7.png","images/expeditionArt8.png","images/expeditionArt9.png","images/expeditionArt10.png","images/expeditionArt11.png","images/expeditionArt12.png","images/expeditionArt13.png","images/expeditionArt14.png","images/expeditionArt15.png","images/expeditionArt16.png","images/expeditionArt17.png","images/expeditionArt18.png","images/expeditionArt19.png","images/expeditionArt20.png","images/expeditionArt21.png","images/expeditionArt22.png","images/expeditionArt23.png","images/expeditionArt24.png","images/expeditionArt25.png","images/expeditionArt26.png","images/expeditionArt27.png","images/expeditionArt28.png","images/expeditionArt29.png","images/expeditionArt30.png","images/expeditionArt31.png","images/expeditionArt32.png","images/expeditionArt33.png"],"friendsArt":["images/friendsArt0.jpg","images/friendsArt1.jpg","images/friendsArt2.jpg","images/friendsArt3.jpg","images/friendsArt4.jpg","images/friendsArt5.jpg","images/friendsArt6.jpg","images/friendsArt7.jpg","images/friendsArt8.jpg","images/friendsArt9.jpg"],"mapArt":["images/mapArt0.png","images/mapArt1.png","images/mapArt2.png","images/mapArt3.png","images/mapArt4.png","images/mapArt5.png","images/mapArt6.png","images/mapArt7.png","images/mapArt8.png","images/mapArt9.png","images/mapArt10.png","images/mapArt11.png","images/mapArt12.png","images/mapArt13.png","images/mapArt14.png","images/mapArt15.png"],"avatars":"images/avatars.jpg","textures":["images/textures0.jpg","images/textures1.jpg"],"cardArt":["images/cardArt0.jpg","images/cardArt1.jpg","images/cardArt2.jpg","images/cardArt3.jpg","images/cardArt4.jpg","images/cardArt5.jpg","images/cardArt6.jpg","images/cardArt7.jpg","images/cardArt8.jpg","images/cardArt9.jpg","images/cardArt10.jpg","images/cardArt11.jpg","images/cardArt12.jpg","images/cardArt13.jpg","images/cardArt14.jpg","images/cardArt15.jpg","images/cardArt16.jpg","images/cardArt17.jpg","images/cardArt18.jpg","images/cardArt19.jpg","images/cardArt20.jpg","images/cardArt21.jpg","images/cardArt22.jpg","images/cardArt23.jpg","images/cardArt24.jpg","images/cardArt25.jpg","images/cardArt26.jpg","images/cardArt27.jpg","images/cardArt28.jpg","images/cardArt29.jpg","images/cardArt30.jpg","images/cardArt31.jpg","images/cardArt32.jpg","images/cardArt33.jpg","images/cardArt34.jpg","images/cardArt35.jpg","images/cardArt36.jpg","images/cardArt37.jpg","images/cardArt38.jpg","images/cardArt39.jpg","images/cardArt40.jpg","images/cardArt41.jpg","images/cardArt42.jpg","images/cardArt43.jpg","images/cardArt44.jpg","images/cardArt45.jpg","images/cardArt46.jpg","images/cardArt47.jpg"]};
 // All art uses logical screen coordinates. Large paper and paint layers are cached.
 const $=id=>document.getElementById(id), TAU=Math.PI*2, {sin,cos,hypot,atan2,min,max}=Math;
 const screenCtx=$('space').getContext('2d'), skyCtx=$('sky').getContext('2d');
@@ -923,7 +964,17 @@ function ship(i,x,y,size,angle){
   path('M-54 255 Q-56 379 0 '+(463+f*.6)+' Q63 371 48 242Z',colors[1]);
   for(let n=0;n<6;n++){
    let p=(t*2+n/6)%1;
-   oval(sin(n*13)*85,388+p*290,13*(1-p),colors[2])
+   if(data.trail<4){oval(sin(n*13)*85,388+p*290,13*(1-p),colors[2]);continue}
+   at((n%2?1:-1)*(76+p*81),320+p*365,1.2-.83*p,t+n);
+   if(data.trail===4){
+    for(let j=0;j<5;j++){oval(0,23,14,colors[1],null,0,22);c.rotate(TAU/5)}
+    oval(0,0,13,colors[2])
+   }else if(data.trail===5){
+    path('M0 -49L29 0L0 49L-29 0Z',colors[0],colors[1],7);oval(0,0,12,colors[2])
+   }else{
+    path('M0 -54Q5 -7 42 0Q7 6 0 54Q-8 6 -42 0Q-6 -7 0 -54',colors[2],colors[1],5)
+   }
+   end()
   }
  }else{
   for(let x of [-245,245])path('M'+(x-6)+' 58l-86 158 h175 Z',linear(0,90,0,211,'#97faff92','#84ffff00'));
@@ -1131,9 +1182,9 @@ function unlock(s){
 }
 
 // The lifetime score, wallet and individual round scores are separate counters.
-const sets=['出发小队','行星乐园','银河朋友'];
-const trails=['日光橙','极光绿','泡泡蓝','彩虹糖'];
-const flame=[['#ff8153','#ffe681','#fff5a6'],['#2ac989','#7fffea','#d7ff93'],['#577bff','#7af4ff','#f0faff'],['#fe72aa','#ffeb76','#94fffb']];
+const sets=['出发小队','行星乐园','银河朋友','伙伴星旅','远古巨兽','银河奇观'];
+const trails=['日光橙','极光绿','泡泡蓝','彩虹糖','桃花星雨','熔金龙焰','星云流光'];
+const flame=[['#ff8153','#ffe681','#fff5a6'],['#2ac989','#7fffea','#d7ff93'],['#577bff','#7af4ff','#f0faff'],['#fe72aa','#ffeb76','#94fffb'],['#ff549b','#ffa4bd','#fff3c9'],['#e44d15','#ffc24d','#ffffb2'],['#8051ff','#55d1ff','#edfbff']];
 const cards=[
  ['彩虹火箭','火箭带了 8 颗星星，又捡到 7 颗。现在有几颗？','8 ＋ 7 ＝ 15 颗'],
  ['闪电飞碟','飞碟有 15 扇窗，关上 2 扇。还有几扇开着？','15 − 2 ＝ 13 扇'],
@@ -1160,18 +1211,49 @@ const adventures=[
  ['企鹅船长','企鹅钓到 8 条鱼，伙伴又带来 6 条。共有几条？',8,6,'条'],
  ['星海豚','海豚吹了 34 个泡泡，破了 17 个。还剩几个？',34,-17,'个'],
  ['星云狐','狐狸找到 25 块宝石，又找到 18 块。共有几块？',25,18,'块'],
- ['金龙宝宝','小龙有 91 枚金币，买星图用了 38 枚。还剩几枚？',91,-38,'枚']
+ ['金龙宝宝','小龙有 91 枚金币，买星图用了 38 枚。还剩几枚？',91,-38,'枚'],
+ ['月球野餐','粉小兔带来 18 颗草莓，分给伙伴 9 颗。还剩几颗？',18,-9,'颗'],
+ ['太空菜园','六六萝种下 8 棵菜苗，又种了 7 棵。一共几棵？',8,7,'棵'],
+ ['星光阅读','猫细君昨天读了 16 页，今天读了 9 页。共读几页？',16,9,'页'],
+ ['星际泡泡','肥皂墩吹出 32 个泡泡，破了 14 个。还剩几个？',32,-14,'个'],
+ ['森林探险','绿精灵点亮 17 盏灯，长触蚯点亮 19 盏。共几盏？',17,19,'盏'],
+ ['雪地营救','长毛儿要走 46 米，已走了 28 米。还要走几米？',46,-28,'米'],
+ ['极光之舞','魔小蝶转了 23 圈，星星宝比它多转 8 圈。星星宝转了几圈？',23,8,'圈'],
+ ['银河合照','蓝钻王拍了 63 张合照，挑出 27 张。还有几张没选？',63,-27,'张'],
+ ['月岩小恐龙','小恐龙找到 9 块月岩，又找到 6 块。共有几块？',9,6,'块'],
+ ['星尘翼龙','翼龙飞过 18 朵星云，其中 7 朵是紫色。其他颜色有几朵？',18,-7,'朵'],
+ ['水晶角龙','角龙挖出 25 块水晶，送人 8 块。还剩几块？',25,-8,'块'],
+ ['森林长颈龙','长颈龙吃掉 19 片树叶，又吃了 14 片。一共几片？',19,14,'片'],
+ ['深海沧龙','沧龙从水下 45 米上浮了 17 米。现在离水面几米？',45,-17,'米'],
+ ['雷霆剑龙','剑龙收集了 38 格电，又充入 24 格。现在有几格？',38,24,'格'],
+ ['熔岩霸王龙','火山口有 72 块岩石，霸王龙搬开 35 块。还剩几块？',72,-35,'块'],
+ ['创世星空龙','星空龙点亮 46 颗白星和 38 颗蓝星。共几颗？',46,38,'颗'],
+ ['月球日出','相机拍了 16 张日出，其中 7 张模糊。清晰的有几张？',16,-7,'张'],
+ ['彗星之旅','探测器先收集 7 粒彗尘，又收集 9 粒。一共几粒？',7,9,'粒'],
+ ['流星雨','上半夜看到 28 颗流星，下半夜看到 17 颗。共几颗？',28,17,'颗'],
+ ['火星峡谷','火星车计划走 43 米，已走 26 米。还差几米？',43,-26,'米'],
+ ['土星光环','探测器发回 36 张近照和 25 张远照。共几张？',36,25,'张'],
+ ['极光之海','极光持续了 52 分钟，录下其中 38 分钟。漏录了几分钟？',52,-38,'分钟'],
+ ['神秘黑洞','研究员有 84 份数据，分析了 47 份。还剩几份？',84,-47,'份'],
+ ['银河之心','望远镜先发现 39 颗星，又发现 48 颗。共发现几颗？',39,48,'颗']
 ];
 for(const [name,text,a,b,unit] of adventures)cards.push([name,text,a+showN(b)+' ＝ '+(a+b)+' '+unit]);
-const groupOf=i=>Math.floor((i%12)/4);
-const tier=i=>i<12?0:[1,1,2,3][i%4];
+const groupOf=i=>i<24?Math.floor((i%12)/4):3+Math.floor((i-24)/8);
+const tier=i=>i<12||i>=24&&i%8<4?0:[1,1,2,3][i%4];
 const rarity=['普通','稀有','史诗','传说'];
 const prices=[80,140,240,400],energyCost=[8,14,24,40],dust=[2,4,8,16];
-function drawCard(roll=Math.random()*100,owned=[],forced=0){
- const level=roll<60?0:roll<85?1:roll<97?2:3;
- const pool=cards.map((_,i)=>i).filter(i=>tier(i)===(forced||level));
- const fresh=(forced||level)>=2?pool.filter(i=>!owned.includes(i)):[];
- const choices=fresh.length?fresh:pool;
+const idsIn=g=>cards.map((_,i)=>i).filter(i=>groupOf(i)===g);
+const seriesCount=(s,g)=>idsIn(g).filter(i=>s.collection.includes(i)).length;
+const setsDone=s=>sets.filter((_,g)=>seriesCount(s,g)===8).length;
+const openSet=(s,g)=>Number.isInteger(g)&&g>=0&&g<sets.length&&(g<3||setsDone(s)>=g-2);
+const activePack=s=>openSet(s,s.focusPack)&&seriesCount(s,s.focusPack)<8?s.focusPack:-1;
+function drawCard(roll=Math.random()*100,owned=[],forced=0,focus=-1){
+ const s={collection:owned},level=forced||(roll<60?0:roll<85?1:roll<97?2:3);
+ const pool=cards.map((_,i)=>i).filter(i=>tier(i)===level&&openSet(s,groupOf(i)));
+ const fresh=level>=2?pool.filter(i=>!owned.includes(i)):[];
+ const eligible=fresh.length?fresh:pool;
+ const aimed=eligible.filter(i=>groupOf(i)===focus);
+ const choices=aimed.length?aimed:eligible;
  return choices[int(0,choices.length-1)]
 }
 function countDraw(s,i){
@@ -1203,7 +1285,10 @@ function upgrade(s){
  }
  s.makeupCards??=0;s.madeUp??=[];
  s.energy??=0;
- s.unlockedTrails??=sets.map((_,k)=>[0,1,2,3].every(j=>s.collection?.includes(k*4+j)));
+ s.collection??=[];
+ s.unlockedTrails=sets.map((_,k)=>!!s.unlockedTrails?.[k]||seriesCount(s,k)===8||(!s.unlockedTrails&&k<3&&[0,1,2,3].every(j=>s.collection.includes(k*4+j))));
+ s.focusPack=activePack(s);
+ s.collectionVersion=21;
  s.balance??=s.total;
  s.stamps??=[];s.collection??=[];s.trail??=0;s.dates??=[];s.log??=[];s.tickets??=[];
  if(!Number.isSafeInteger(s.purpleMiss)||!Number.isSafeInteger(s.goldMiss)||s.purpleMiss<0||s.goldMiss<0){
@@ -1221,15 +1306,13 @@ function upgrade(s){
  s.redemptions??={};
  return expeditionState(s)
 }
-const seriesCount=(s,k)=>s.collection.filter(i=>groupOf(i)===k).length;
-const setsDone=s=>sets.filter((_,k)=>seriesCount(s,k)===8).length;
 const entries=[
  ['第一次签到','签到 1 天',s=>s.dates.length,1,'1'],
  ['一周足迹','累计签到 7 天',s=>s.dates.length,7,'7'],
  ['月球常客','累计签到 30 天',s=>s.dates.length,30,'30'],
  ['小小收藏家','收集第一张卡',s=>s.collection.length,1,'1'],
  ['组队成功','集齐任意一组卡',setsDone,1,'8'],
- ['银河博物馆','集齐全部 24 张卡',s=>s.collection.length,24,'24']
+ ['银河博物馆','收藏 24 张常规卡',s=>s.collection.length,24,'24']
 ];
 for(const [name,desc,measure,goal,label] of entries)badges.push([name,desc,s=>measure(s)>=goal,label]);
 const meters=[
@@ -1256,6 +1339,7 @@ function offer(s,type,id,day=localDay()){
  else if(type==='box'&&!s.settings.blind)error='家长已关闭盲盒';
  else if(type==='box'&&!remaining.length)error='卡片已集齐';
  else if((type==='card'||type==='energy')&&!remaining.includes(id))error='已收藏';
+ else if((type==='card'||type==='energy')&&!openSet(s,groupOf(id)))error='卡包未解锁';
  else if(!cost)error='无法兑换';
  else if(s.settings.limit>=0&&(s.redemptions[day]||0)>=s.settings.limit)error=s.settings.limit?'今天已达到兑换上限':'家长已暂停兑换';
  else if(type==='energy'){if(s.energy<cost)error='还差 '+(cost-s.energy)+' 能量'}
@@ -1271,8 +1355,8 @@ function redeem(s,type,id,day=localDay()){
   const item={name:s.settings.wish,day,cost};
   s.tickets.unshift(item);record(s,'心愿券 · '+item.name,-cost,day);return {item}
  }
- const forced=type==='box'?guaranteed(s):0;
- const index=type==='box'?drawCard(Math.random()*100,s.collection,forced):id;
+ const forced=type==='box'?guaranteed(s):0,focus=activePack(s),before=setsDone(s);
+ const index=type==='box'?drawCard(Math.random()*100,s.collection,forced,focus):id;
  if(type==='box')countDraw(s,index);
  if(s.collection.includes(index)){
   const amount=dust[tier(index)];
@@ -1281,10 +1365,12 @@ function redeem(s,type,id,day=localDay()){
  }
  s.collection.push(index);
  const series=groupOf(index),newTrail=seriesCount(s,series)===8&&!s.unlockedTrails[series]?series+1:0;
+ const unlocked=setsDone(s)>before&&before<3?before+3:-1;
+ s.focusPack=activePack(s);
  if(newTrail){s.trail=newTrail;s.unlockedTrails[series]=true}
  if(type==='energy')record(s,'能量 −'+cost+' · '+cards[index][0],0,day);
  else record(s,(type==='box'?'盲盒':'选卡')+' · '+cards[index][0],-cost,day);
- return {index,newTrail,forced,gained:unlock(s)}
+ return {index,newTrail,forced,unlocked,redirect:type==='box'&&focus>=0&&focus!==series,gained:unlock(s)}
 }
 function clearData(s,scope){
  if(scope==='wallet'){
@@ -1637,6 +1723,7 @@ function depart(){
 }
 
 const saveKey='paper-space-math-1';
+const archive20=saveKey+'-before-21';
 const legacyKey=saveKey+'-before-2';
 let boss=-1;
 let data=emptyState(),canSave=true,view='menu',busy=false,audio,toastTimer,medalImages=[];
@@ -1644,6 +1731,7 @@ try{
  const saved=JSON.parse(localStorage.getItem(saveKey));
  if(saved&&sectors.includes(saved.cap)&&modes[saved.kind]&&saved.runs){
   data=saved;
+  if(saved.collectionVersion!==21&&!localStorage.getItem(archive20))localStorage.setItem(archive20,JSON.stringify({format:saveKey,version:saved.victories?2:1,state:saved}));
   if(!saved.victories&&!localStorage.getItem(legacyKey))localStorage.setItem(legacyKey,JSON.stringify({format:saveKey,version:1,state:saved}))
  }
 }catch{canSave=false}
@@ -2031,51 +2119,94 @@ function drawStatus(){
  return '<div class="drawStatus"><span>紫卡保底 · '+(purple===gold?purple-1:purple)+' 抽内</span><span>金卡保底 · '+gold+' 抽内</span></div>'
 }
 function rules(){
- return '<details class="drawRules"><summary>概率与规则</summary>'+rateTable()+sub('每盒 60 分。最多 20 抽出紫卡，50 抽出金卡，各自抽到后重新计数。若同抽到期，提前一抽发紫卡。紫、金各自集齐前不重复，集齐后同色重复卡分解为能量。普通、稀有可重复。自选不计抽数，伙伴成就卡不参与。')+'</details>'
+ return '<details class="drawRules"><summary>概率与规则</summary>'+rateTable()+sub('每盒 60 分。最多 20 抽出紫卡，50 抽出金卡，各自抽到后重新计数。若同抽到期，提前一抽发紫卡。紫、金各自集齐前不重复，集齐后同色重复卡分解为能量。普通、稀有可重复。定向优先出所选系列，紫、金已拥有时优先补齐其他已开启系列的同色卡。所有系列共用保底，定向系列集齐后恢复随机。自选不计抽数，伙伴成就卡不参与。')+'</details>'
 }
 function rateTable(){
  return '<div class="rates"><b>卡片</b><b>基础概率</b><b>重复得</b><b>自选兑换</b>'+rarity.map((r,i)=>'<strong>'+r+'</strong><span>'+[60,25,12,3][i]+'%</span><span>'+dust[i]+' 能量</span><span>'+prices[i]+' 分或 '+energyCost[i]+' 能量</span>').join('')+'</div>'
 }
-let gallery=0;
+const albumNames=[...sets.slice(0,3),'小伙伴的星际旅行','远古星际巨兽','银河奇观'];
+const covers=[0,4,8,24,38,47];
+const skyNotes=[
+ '月球的大气极其稀薄，宇航员要带着氧气才能呼吸。',
+ '彗星靠近太阳时，冰变成气体，释放出尘埃，形成彗尾。',
+ '地球穿过彗星留下的碎屑带时，我们可能看到流星雨。',
+ '火星土壤中的含铁矿物氧化了，让火星看起来红彤彤的。',
+ '土星的光环由许许多多的冰块和岩石碎片组成。',
+ '高空中的氧原子发出绿光，形成我们常见的绿色极光。',
+ '黑洞有一道边界，一旦越过，连光也逃不出来。',
+ '我们的太阳系就藏在银河系的一条旋臂上。'
+];
+function fact(i){
+ return skyNotes[i-40]?'<div class="skyNote">✦ 星空小知识　'+skyNotes[i-40]+'</div>':''
+}
+let gallery=-1;
+function packPicker(){
+ const current=activePack(data);
+ return '<select id="drawPack" aria-label="选择盲盒系列"><option value="-1">全部已解锁系列</option>'+sets.map((name,g)=>{
+  const reason=!openSet(data,g)?'未解锁':seriesCount(data,g)===8?'已集齐':'';
+  return '<option value="'+g+'" '+(reason?'disabled':g===current?'selected':'')+'>'+name+(reason?' · '+reason:'')+'</option>'
+ }).join('')+'</select>'
+}
+function packCover(g){
+ const unlocked=openSet(data,g),count=seriesCount(data,g);
+ const hint=unlocked?(count===8?'✦ 已集齐':count+' / 8'):'集齐 '+(g-2)+' 组开启';
+ return '<button class="packCover '+(unlocked?'':'sealed')+'" data-act="group:'+g+'"><img src="'+cardArt[covers[g]]+'" alt=""><small>'+hint+'</small><b>'+albumNames[g]+'</b><i style="width:'+count*12.5+'%"></i></button>'
+}
+function library(){
+ if(gallery<0){
+  return '<div class="packGrid">'+sets.map((_,g)=>packCover(g)).join('')+'</div>'+
+   actions(action('friends','✦ 伙伴成就卡　'+earnedFriends(data).length+' / 10','gold'),action('hangar','火箭装扮 · '+trails[data.trail],'mint'))
+ }
+ if(!openSet(data,gallery))return '<div class="sealedPreview">'+packCover(gallery)+'</div>'+sub('已经集齐 '+setsDone(data)+' 组，再集齐 '+(gallery-2-setsDone(data))+' 组就能开启。')+actions(action('shop:1','返回全部系列'));
+ const count=seriesCount(data,gallery),n=gallery+1;
+ const heading='<div class="albumHead">'+action('shop:1','‹ 全部')+'<b>'+albumNames[gallery]+'　'+count+'/8</b>'+
+  (count<8&&data.settings.blind?action('focus:'+gallery,'定向抽取','mint'):action('hangar','火箭装扮'))+'</div>';
+ const tiles=idsIn(gallery).map(i=>{
+  const owned=data.collection.includes(i);
+  const label=!owned?rarity[tier(i)]+' · '+prices[tier(i)]+' 分':data.stamps.includes(i)?'★ 挑战完成':canAnswer(data,data.storyProgress[i])?'翻面答题 +'+storyValue(data,i):'已收藏';
+  return '<button class="mini '+(owned?'':'missing')+'" data-act="card:'+i+'">'+cardFront(i)+'<small>'+label+'</small></button>'
+ }).join('');
+ return heading+'<div class="gallery">'+tiles+'</div>'+actions(action('trail:'+n,trails[n]+'尾焰 · '+(!data.unlockedTrails[gallery]?'还差 '+(8-count)+' 张':data.trail===n?'使用中':'换上它'),'mint',!data.unlockedTrails[gallery]||data.trail===n))
+}
+function hangar(){
+ modal('火箭装扮','<div id="flightPreview"></div><h3>'+trails[data.trail]+'</h3>'+sub('集齐一组卡片，就能获得它的专属尾焰。')+
+ '<div class="trailPicks">'+trails.map((name,i)=>{
+  const ready=!i||data.unlockedTrails[i-1];
+  return action(ready?'wear:'+i:'group:'+(i-1),'<i class="swatch" style="background:linear-gradient(100deg,'+flame[i].join(',')+')"></i>'+name+(ready?data.trail===i?' ✓':'':' · '+sets[i-1]+' ›'),data.trail===i?'gold':ready?'mint':'')
+ }).join('')+'</div>'+actions(action('shop:1','返回卡册')));
+ if(ships[0])$('flightPreview').appendChild(layer(400,184,2,()=>ship(0,242,92,167,Math.PI/2)))
+}
+
 function chooseTrail(i){
  if(i===0||data.unlockedTrails[i-1]){data.trail=i;save();sound(523,784);shop(1)}
 }
 function shop(tab=0){
  const left=cards.length-data.collection.length;
- const menu=['兑换站','卡册 '+data.collection.length+'/24','心愿券'];
+ const menu=['兑换站','卡册 '+data.collection.length+'/'+cards.length,'心愿券'];
  let html='<div class="tabs">'+menu.map((text,i)=>action('shop:'+i,text,tab===i?'active':'')).join('')+'</div>';
  html+='<div class="wallet">'+icon('star')+'可用 '+data.balance+' 分 · '+data.energy+' 能量'+action('logs','明细')+'</div>';
  if(tab===0){
   html+='<div class="store">';
   const box=offer(data,'box');
-  if(data.settings.blind)html+='<div class="shelf mystery"><div class="present">'+icon('gift')+'</div><h3>星际盲盒</h3>常规卡池随机抽 1 张<br>重复自动分解为能量'+action('ask:box',box.error||'60 分 · 换盲盒','gold',!!box.error)+'</div>';
+  if(data.settings.blind)html+='<div class="shelf mystery"><div class="present">'+icon('gift')+'</div><h3>星际盲盒</h3>'+packPicker()+'<br>重复自动分解为能量'+action('ask:box',box.error||'60 分 · 换盲盒','gold',!!box.error)+'</div>';
   html+='<div class="shelf select"><div class="fan">'+[4,8,0].map(i=>cardFront(i)).join('')+'</div><h3>自选闪卡</h3>挑一张喜欢的卡<br>集齐一组，解锁火箭尾焰'+action('shop:1',left?'80 分起 · 去选卡':'已集齐 · 去看卡册','mint')+'</div></div>';
   html+=drawStatus()+rules();
   const limit=data.settings.limit;
   html+=sub(limit===0?'家长已暂停兑换':limit<0?'今天不限制兑换次数':'今日还可兑换 '+Math.max(0,limit-(data.redemptions[localDay()]||0))+' 次');
   if(!left)html+='<div class="won">全套收集完成！去卡册换上新尾焰吧。</div>'
  }
- if(tab===1){
-  html+=goldEntry();
-  html+='<div class="sets">'+sets.map((name,i)=>action('group:'+i,name+' '+seriesCount(data,i)+'/8',gallery===i?'active':'')).join('')+'</div>';
-  html+='<div class="gallery">'+cards.map((q,i)=>{
-   if(groupOf(i)!==gallery)return '';
-   const owned=data.collection.includes(i);
-   const label=!owned?rarity[tier(i)]+' · '+prices[tier(i)]+' 分':data.stamps.includes(i)?'★ 挑战完成':canAnswer(data,data.storyProgress[i])?'翻面答题 +'+storyValue(data,i):'已收藏';
-   return '<button class="mini '+(owned?'':'missing')+'" data-act="card:'+i+'">'+cardFront(i)+'<small>'+label+'</small></button>'
-  }).join('')+'</div>';
-  const count=seriesCount(data,gallery),name=trails[gallery+1];
-  html+=actions(action('trail:'+(gallery+1),'<i class="swatch" style="background:linear-gradient(100deg,'+flame[gallery+1].join(',')+')"></i>'+name+'尾焰 · '+(!data.unlockedTrails[gallery]?'还差 '+(8-count)+' 张':data.trail===gallery+1?'使用中':'换上它'),'mint',!data.unlockedTrails[gallery]||data.trail===gallery+1),data.trail?action('trail:0','恢复橙色'):'')
- }
+ if(tab===1)html=(gallery<0?html:'')+library();
  if(tab===2){
   const wish=data.settings.wish,offerNow=offer(data,'wish');
   if(wish)html+='<div class="coupon"><small>亲子心愿券</small><h3>'+esc(wish)+'</h3>'+action('ask:wish',offerNow.error||offerNow.cost+' 分 · 兑换','gold',!!offerNow.error)+'</div>';
   else html+=sub('请家长在首页的「家长」里写下心愿、设置积分。');
   html+='<h3>我的心愿券</h3>'+tickets(false)
  }
- modal('星际奖励站',html,true)
+ modal(tab===1&&gallery>=0?'星际卡册':'星际奖励站',html,true);
+ if($('drawPack'))$('drawPack').onchange=e=>{data.focusPack=Number(e.target.value);save()}
 }
 function showCard(i,result=null){
+ if(!cards[i]||!openSet(data,groupOf(i)))return shop(1);
  const owned=data.collection.includes(i),{error}=offer(data,'card',i);
  const stamped=data.stamps.includes(i);
  const progress=data.storyProgress[i],allowed=canAnswer(data,progress);
@@ -2085,18 +2216,20 @@ function showCard(i,result=null){
  let html='<div class="displayCard '+(result?'arrived':'')+'"><button id="tilt" aria-label="翻转卡片"><div class="turn">'+cardFront(i)+back+'</div></button></div>';
  const solution=storyAnswer(i);
  const level=tier(i),fuel=offer(data,'energy',i);
+ if(result?.unlocked>=3)html+=actions(action('group:'+result.unlocked,'已开启 · '+albumNames[result.unlocked]+' ›','mint'));
+ if(result?.redirect)html+=sub('定向系列的同色卡已集齐，这次获得了「'+sets[groupOf(i)]+'」的新卡。');
  if(result?.amount)html+='<div class="won">重复卡已分解 · +'+result.amount+' 能量，现有 '+data.energy+' 能量</div>';
  if(!owned)html+=sub(rarity[level]+' · 可用 '+data.balance+' 分或 '+data.energy+' 能量');
  html+=sub(owned?'轻点翻面，拖动看闪光':'收集后点亮彩色卡面');
- html+='<div id="puzzle" hidden>'+(stamped?'<div class="won">★ 挑战完成</div>':owned&&allowed?actions(...shuffle([solution-1,solution,solution+2]).map(v=>action('solve:'+i+':'+v,String(v),'mint',progress?.miss.includes(v)))):'')+'</div>';
+ html+='<div id="puzzle" hidden>'+fact(i)+(stamped?'<div class="won">★ 挑战完成</div>':owned&&allowed?actions(...shuffle([solution-1,solution,solution+2]).map(v=>action('solve:'+i+':'+v,String(v),'mint',progress?.miss.includes(v)))):'')+'</div>';
  if(result)html+=prize(result.gained)+(result.newTrail?'<div class="won">整组集齐！已换上「'+trails[result.newTrail]+'」尾焰</div>':'');
  html+=actions(action('group:'+groupOf(i),'返回卡册'),owned?action('close','收好啦','gold'):action('ask:card:'+i,prices[level]+' 分'+(error?' · '+error:''),'gold',!!error),owned?'':action('ask:energy:'+i,fuel.cost+' 能量'+(fuel.error?' · '+fuel.error:''),'mint',!!fuel.error));
- modal(result?.amount?'能量回收站':result?'新伙伴报到！':owned?'我的闪卡':'闪卡预览',html);attachCard()
+ modal(result?.amount?'能量回收站':result?'新卡入册！':owned?'我的闪卡':'闪卡预览',html);attachCard()
 }
 function confirmOffer(type,id){
  const {cost,error}=offer(data,type,id);
  if(error)return shop();
- const label=type==='box'?'星际盲盒':['card','energy'].includes(type)?cards[id][0]:data.settings.wish;
+ const label=type==='box'?'星际盲盒 · '+(sets[activePack(data)]||'全部已解锁系列'):['card','energy'].includes(type)?cards[id][0]:data.settings.wish;
  let html=type==='box'?'<div class="present bob">'+icon('gift')+'</div>':['card','energy'].includes(type)?'<div class="sample">'+cardFront(id)+'</div>':'';
  html+='<h3>'+esc(label)+'</h3>'+((type==='box'?drawStatus()+rules():'')+(type==='energy'?sub('花费 '+cost+' 能量 · 剩余 '+(data.energy-cost)+' 能量'):sub('花费 '+cost+' 积分　·　兑换后剩余 '+(data.balance-cost)+' 分')));
  html+=actions(action(['card','energy'].includes(type)?'card:'+id:type==='wish'?'shop:2':'shop','再想想'),action('buy:'+type+':'+id,'确认兑换','gold'));
@@ -2167,7 +2300,7 @@ function clearPanel(scope){
  $('reset').onsubmit=e=>{
   e.preventDefault();if(!verified)return;
   if(e.target.elements[0].value!==word){$('formError').textContent='请准确输入「'+word+'」';return}
-  if(all)try{localStorage.removeItem(legacyKey);localStorage.removeItem(previousSave)}catch{} data=clearData(data,scope);save();menu();parents(all?'已重置全部记录':'已清空可用积分')
+  if(all)try{localStorage.removeItem(archive20);localStorage.removeItem(legacyKey);localStorage.removeItem(previousSave)}catch{} data=clearData(data,scope);save();menu();parents(all?'已重置全部记录':'已清空可用积分')
  }
 }
 $('parent').onclick=gate;
@@ -2203,7 +2336,10 @@ $('contents').addEventListener('click',e=>{
    checkPanel(r);break
   }
   case 'visit':close();visit(sectors[n]);break;
-  case 'shop':shop(n||0);break;
+  case 'shop':gallery=-1;shop(n||0);break;
+  case 'hangar':hangar();break;
+  case 'wear':if(n===0||data.unlockedTrails[n-1]){data.trail=n;save();sound(523,784);hangar()}break;
+  case 'focus':if(data.settings.blind&&openSet(data,n)){data.focusPack=n;save();shop()}break;
   case 'group':gallery=n;shop(1);break;
   case 'card':showCard(n);break;
   case 'ask':confirmOffer(p,Number(q));break;
@@ -2217,7 +2353,7 @@ $('contents').addEventListener('click',e=>{
    if(result.correct){
     sound(659,784,1047,1319);
     $('tilt').querySelector('.reverse strong').textContent=cards[n][2];
-    $('puzzle').innerHTML='<div class="won">★ 挑战完成，获得 '+result.gain+' 积分！</div>'+prize(result.gained)
+    $('puzzle').innerHTML=fact(n)+'<div class="won">★ 挑战完成，获得 '+result.gain+' 积分！</div>'+prize(result.gained)
    }else{
     $('tilt').querySelector('.reverse strong').textContent='再试试，订正得 '+storyValue(data,n)+' 分';
     el.disabled=true;el.classList.remove('mint');sound(330,262)
@@ -2327,9 +2463,9 @@ function checkBackup(raw){
  requireValid(dict(s)&&sectors.includes(s.cap)&&ids([s.kind],4)&&['balance','total','solved','complete','first','best','energy','makeupCards'].every(k=>int(s[k])));
  requireValid(map(s.runs,(k,v)=>(stage(k)||/^guardian_([0-9]|1[0-7])$/.test(k))&&round(v,false))&&map(s.clears,(k,v)=>stage(k)&&int(v)));
  requireValid(!s.last||(sectors.includes(s.last.cap)&&ids([s.last.kind],4)&&int(s.last.number)&&round(s.last.round,true)));
- requireValid(ids(s.collection,24)&&ids(s.stamps,24)&&ids(s.awards,badges.length)&&ids([s.trail],4)&&Array.isArray(s.unlockedTrails));
+ requireValid(ids(s.collection,cards.length)&&new Set(s.collection).size===s.collection.length&&ids(s.stamps,cards.length)&&s.stamps.every(i=>s.collection.includes(i))&&ids(s.awards,badges.length)&&ids([s.trail],trails.length)&&Array.isArray(s.unlockedTrails));
  requireValid([s.dates,s.madeUp].every(a=>Array.isArray(a)&&a.every(date))&&(!s.lastPurchase||date(s.lastPurchase)));
- requireValid([s.usage,s.redemptions].every(o=>map(o,(k,v)=>date(k)&&int(v)))&&map(s.storyProgress,(k,v)=>ids([Number(k)],24)&&ids(v.miss,103)));
+ requireValid([s.usage,s.redemptions].every(o=>map(o,(k,v)=>date(k)&&int(v)))&&map(s.storyProgress,(k,v)=>ids([Number(k)],cards.length)&&ids(v.miss,103)));
  const p=s.settings;
  requireValid(dict(p)&&typeof p.wish==='string'&&int(p.cost)&&[p.limit,p.practiceLimit].every(Number.isInteger));
  requireValid(!s.profile||(typeof s.profile.name==='string'&&int(s.profile.age)&&ids([s.profile.avatar],4)));
@@ -2350,11 +2486,11 @@ function saveSummary(s){
 function pack(s){return JSON.stringify({format:saveKey,version:2,state:s})}
 function backupPanel(message=''){
  if(!verified)return;
- let previous=false,legacy=false;
- try{legacy=!!localStorage.getItem(legacyKey);previous=!!localStorage.getItem(previousSave)}catch{}
+ let previous=false,legacy=false,prior=false;
+ try{prior=!!localStorage.getItem(archive20);legacy=!!localStorage.getItem(legacyKey);previous=!!localStorage.getItem(previousSave)}catch{}
  modal('存档迁移',message+saveSummary(data)+actions(action('downloadSave','导出存档','gold'),action('loadSave','导入存档','mint'))+
  '<input type="file" id="saveFile" hidden>'+sub('在原网址导出 JSON 文件，在新网址导入。文件包含个人档案和家长设置，请妥善保管。')+
- (legacy?actions(action('legacy','查看升级前的存档')):'')+(previous?actions(action('undoImport','恢复上次导入前的存档')):'')+actions(action('parents','返回家长设置')));
+ (prior?actions(action('archive20','查看 2.1 升级前的存档')):'')+(legacy?actions(action('legacy','查看 1.0 存档')):'')+(previous?actions(action('undoImport','恢复上次导入前的存档')):'')+actions(action('parents','返回家长设置')));
  $('saveFile').onchange=async e=>{
   const input=e.target,f=input.files[0];if(!f)return;
   try{
@@ -2383,6 +2519,7 @@ $('contents').addEventListener('click',e=>{
  switch(e.target.closest('[data-act]')?.dataset.act){
   case 'backup':backupPanel();break;
   case 'loadSave':$('saveFile').click();break;
+  case 'archive20':previewSave(localStorage.getItem(archive20));break;
   case 'legacy':previewSave(localStorage.getItem(legacyKey));break;
   case 'undoImport':previewSave(localStorage.getItem(previousSave));break;
   case 'downloadSave':{
