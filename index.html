@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#101840">
-<title>太空口算 2.1.1 · 银河收藏</title>
+<title>太空口算 2.1.2 · 银河收藏</title>
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
 :root{--ink:#18224f;--cream:#fff9e7;--yellow:#ffdb53;--pad:clamp(12px,2.1vw,40px);--btn:clamp(40px,6dvh,68px);--size:min(21.2vw,26.2dvh);--gap:calc(.28 * var(--size));--label:clamp(16px,2.6dvh,30px);--font:"PingFang SC","Microsoft YaHei","Heiti SC",sans-serif}
 body{margin:0;overflow:hidden;background:#131747;color:var(--cream);font:800 18px var(--font)}
@@ -644,10 +644,19 @@ button:active:not(:disabled){filter:brightness(.92)}
  #guardBtn{right:2.2%;top:65%}
 }
 .cleared .pin{border-radius:50%}
+#notebook{position:absolute;left:2.3%;top:12%;z-index:3;background:#283776;border:2px solid #88b1ee;color:#fff1aa;font-size:.76em;padding:.42em .85em;border-radius:2em}
+#menu.local #notebook{display:none}
+.hearts{color:#ff839e;letter-spacing:.1em;text-shadow:0 2px #681744}
+.errorItem{display:flex;align-items:center;justify-content:space-between;background:#e4eefb;padding:.7em 1em;text-align:left;margin:.7em 0;gap:.7em;border-radius:1em}
+.errorItem b{display:block}
+.errorItem small{color:#485a83}
+.errorItem button{flex:none}
+#hint:disabled{opacity:.55}
+@media(max-aspect-ratio:85/100){#notebook{top:21%;left:3%;font-size:.8em}#hint{font-size:min(3.6vw,18px)}}
 </style>
 </head>
 <body>
-<div id="startup">正在打开星际地图…<br><a href="?retry=2.1.1">加载太久？点这里重新打开</a></div>
+<div id="startup">正在打开星际地图…<br><a href="?retry=2.1.2">加载太久？点这里重新打开</a></div>
 <canvas id="sky" aria-hidden="true"></canvas>
 <canvas id="space" aria-hidden="true"></canvas>
 <svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
@@ -697,6 +706,7 @@ button:active:not(:disabled){filter:brightness(.92)}
 </div>
 </header>
 <main id="menu" hidden>
+<button id="notebook">错题集</button>
 <h1 id="mapTitle">太空口算</h1>
 <div class="caption" id="caption"></div>
 <svg id="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
@@ -1217,15 +1227,23 @@ function chooseAnswer(s,value,day=localDay(),id=-1){
  const key=id>=0?starKey(id):keyFor(s.cap,s.kind),r=s.runs[key],q=r?.questions[r.index];
  if(!q||!q.options.includes(value)||q.miss.includes(value))return null;
  if(!startQuestion(s,q,day))return null;
+ if(id>=0)r.hp??=3;
  if(value!==correctValue(q)){
   q.miss.push(value);r.streak=0;
+  remember(s,q,id>=0?'守护战':'闯关',value);
+  if(id>=0&&--r.hp===0){
+   delete s.runs[key];s.battles[id]=(s.battles[id]||0)+1;
+   return {correct:false,failed:true}
+  }
   return {correct:false}
  }
  if(!q.miss.length){r.streak++;s.first++;r.first++}
  
+ const healed=id>=0&&r.hp<3&&r.streak>0&&r.streak%3===0;
+ if(healed)r.hp++;
  grow(s,q);
  const worth=questionValue(s.cap,q.mode??s.kind);
- const gain=q.miss.length?Math.floor(worth/2):worth;
+ const gain=q.hinted?0:q.miss.length?Math.floor(worth/2):worth;
  r.best=Math.max(r.streak,r.best);s.best=Math.max(s.best,r.best);
  s.solved++;s.total+=gain;s.balance+=gain;r.points+=gain;r.index++;q.gain=gain;
  const finished=r.index===questionsPerRound;
@@ -1237,7 +1255,7 @@ function chooseAnswer(s,value,day=localDay(),id=-1){
  }
  const gained=unlock(s);
  r.awards.push(...gained);
- return {correct:true,gain,gained,finished}
+ return {correct:true,gain,gained,finished,healed}
 }
 function unlock(s){
  const gained=[];
@@ -1245,6 +1263,42 @@ function unlock(s){
   if(!s.awards.includes(i)&&b[2](s)){s.awards.push(i);s.medalDays[i]=localDay();gained.push(i)}
  });
  return gained
+}
+
+function hintsLeft(r){return 3-r.questions.filter(q=>q.hinted).length}
+function takeHint(r){
+ const q=r.questions[r.index];
+ if(!q||(!q.hinted&&hintsLeft(r)<=0))return false;
+ q.hinted=true;return true
+}
+function remember(s,q,source,wrong,card=-1){
+ const text=card>=0?cards[card][1]:taskText(q);
+ const value=card>=0?storyAnswer(card):correctValue(q);
+ const options=card>=0?[value-1,value,value+2]:q.options.slice();
+ const solution=card>=0?cards[card][2]:answerLine(q);
+ let tip='';
+ if(card<0){
+  if(q.rule)tip=explanation(q);
+  else{
+   const parts=q.nums.length===2?stepsFor(q):q.nums;
+   let n=parts[0];
+   tip=parts.slice(1).map(v=>{const a=n;n+=v;return a+showN(v)+'＝'+n}).join('，');
+   if(tip===solution)tip=''
+  }
+ }
+ const i=s.mistakes.findIndex(m=>m.text===text);
+ const old=i<0?null:s.mistakes.splice(i,1)[0];
+ s.mistakes.unshift({text,value,options,solution,tip,source,wrong,count:(old?.count||0)+1,hits:0});
+ if(s.mistakes.length>500){
+  const done=s.mistakes.map(m=>m.hits).lastIndexOf(2);
+  s.mistakes.splice(done<0?500:done,1)
+ }
+}
+function retryMistake(s,m,v,day=localDay()){
+ if(!m||m.hits>=2||!m.options.includes(v)||!startQuestion(s,{},day))return false;
+ m.hits=v===m.value?m.hits+1:0;
+ if(v!==m.value){m.wrong=v;m.count++}
+ return true
 }
 
 // The lifetime score, wallet and individual round scores are separate counters.
@@ -1464,7 +1518,7 @@ function solveStory(s,i,n,day=localDay()){
  const q=s.storyProgress[i]||{miss:[]};
  if(![solution-1,solution,solution+2].includes(n)||q.miss.includes(n)||!startQuestion(s,q,day))return null;
  if(n!==solution){
-  q.miss.push(n);s.storyProgress[i]=q;
+  remember(s,q,'卡背题',n,i);q.miss.push(n);s.storyProgress[i]=q;
   return {correct:false}
  }
  const gain=storyValue(s,i);
@@ -1586,6 +1640,7 @@ const correctValue=q=>q.target??q.answer;
 function newRound(cap,k,id=-1){
  if(cap<=100&&id<0)return makeRound(cap,k);
  const r={questions:[],index:0,points:0,streak:0,best:0,first:0,awards:[]};
+ if(id>=0)r.hp=3;
  const plan=id<0?Array(10).fill(k):shuffle([[0,0,0,1,1,1,2,2,3,3],[0,0,1,1,2,2,2,3,3,3],[0,1,2,2,2,3,3,3,3,3]][id%3].slice());
  const counts=[0,0,0,0],used=new Set();
  for(const mode of plan){
@@ -1617,6 +1672,13 @@ function grow(s,q){
  if(q.nums.length>=3)s.growth.chain++
 }
 function expeditionState(s){
+ if(!s.mistakes){
+  s.mistakes=[];
+  for(const r of [s.last?.round,...Object.values(s.runs||{})]){
+   for(const q of r?.questions||[])if(q.miss?.length)remember(s,q,'上次练习',q.miss[0])
+  }
+ }
+ for(const [k,r] of Object.entries(s.runs||{}))if(k.startsWith('guardian_'))r.hp??=3;
  s.victories??=[];s.battles??={};s.records??={};s.medalDays??={};
  s.growth??={fixed:0,carry:0,borrow:0,chain:0,races:0,speed:0,perfect:0,rocks:0,records:0};
  return s
@@ -1897,7 +1959,7 @@ function present(){
  const r=run(),q=r.questions[r.index];
  if(!canAnswer(data,q)){rest();return}
  busy=false;flight=null;tracker(r);
- $('hint').disabled=false;
+ hintStatus(r);
  $('question').classList.toggle('long',q.nums.length>=3||!!q.rule);
  if(q.rule)$('question').innerHTML=taskText(q).replace('?','<b>?</b>');
  else $('question').innerHTML=q.nums.map((n,i)=>(i?'<span>'+(n<0?'−':'+')+'</span>':'')+Math.abs(n)).join('')+'<span>=</span><b>?</b>';
@@ -1909,6 +1971,7 @@ function present(){
  promptValue(q,r)
 }
 function promptValue(q,r){
+ if(q.hinted){message('已用提示 · 本题不加分，仍可连对');return}
  const value=questionValue(data.cap,q.mode??data.kind);
  if(q.miss.length)message('再试试 · 订正得 '+Math.floor(value/2)+' 分','#ffdf87');
  else message((q.rule===2?'找规律':q.rule?'找出问号里的数':q.nums.length>=3?'从左往右算':'点选答案星球')+' · 本题 '+value+' 分')
@@ -1926,10 +1989,16 @@ function answer(n,button){
  }
  if(result.correct)record(data,boss>=0?'守护 · '+beasts[boss]:'答题 · '+region(data.cap)+lesson(data.cap,data.kind),result.gain);
  save();wake();
+ if(result.failed){
+  const id=boss;
+  visit(data.cap,data.kind);sound(330,262);
+  modal('再来一次吧',beastImg(id).replace('class="beast"','class="beast raceCup"')+sub('生命值用完了。本次已答对 '+r.index+' 题，获得的 '+r.points+' 分已保留。')+
+   actions(action('mistakes','复习错题','mint'),action('fight:'+id,'重新挑战','gold'),action('close','回到星球')));return
+ }
  if(!result.correct){
   button.classList.add('wrong');button.disabled=true;sound(330,262);
   $('combo').textContent='本关 '+r.points+' 分';promptValue(r.questions[r.index],r);
-  if(r.questions[r.index].miss.length===2)showHint(true);
+  if(r.questions[r.index].miss.length===2)message('只剩一个选项啦，答完可以去错题集看解法。');
   return
  }
  busy=true;$('hint').disabled=true;
@@ -1941,7 +2010,7 @@ function answer(n,button){
  syncBar();
  $('track').children[r.index-1].className=r.questions[r.index-1].miss.length?'retry':'lit';
  $('combo').textContent='本关 '+r.points+' 分';
- message((r.streak>0&&r.streak%3===0?r.streak+' 连对！':r.questions[r.index-1].miss.length?'订正成功！':(boss>=0?'星光':stopInfo()[3])+' '+r.index+'/10！')+' ＋'+result.gain+' 分','#ffea8c');
+ message((r.streak>0&&r.streak%3===0?r.streak+' 连对！':r.questions[r.index-1].miss.length?'订正成功！':(boss>=0?'星光':stopInfo()[3])+' '+r.index+'/10！')+(result.gain?' ＋'+result.gain+' 分':' 提示题 · 0 分')+(result.healed?'　♥ +1':''),'#ffea8c');
  if(r.friends?.some(i=>!old.includes(i))&&!result.finished)toast('获得伙伴金卡 · '+r.friends.filter(i=>!old.includes(i)).map(i=>companions[i][0]).join('、'));
  else if(result.gained.length&&!result.finished)toast('获得成就 · '+result.gained.map(i=>badges[i][0]).join('、'));
  setTimeout(()=>{if(result.finished)report();else present()},1350)
@@ -2025,7 +2094,7 @@ function ledger(){
 }
 function review(){
  const {cap,kind,round:r,number}=data.last;
- const rows=r.questions.map((q,i)=>'<li class="'+(q.miss.length?'retried':'')+'"><span>'+(i+1)+'.　'+answerLine(q)+'</span><small>'+(q.miss.length?'已订正':'首次答对')+'　+'+q.gain+'</small></li>');
+ const rows=r.questions.map((q,i)=>'<li class="'+(q.miss.length?'retried':'')+'"><span>'+(i+1)+'.　'+answerLine(q)+'</span><small>'+(q.hinted?'使用提示':q.miss.length?'已订正':'首次答对')+'　+'+q.gain+'</small></li>');
  modal('答题回顾','<b>'+(r.boss>=0?beasts[r.boss]:region(cap)+' · '+lesson(cap,kind))+' · 第 '+number+' 关</b><ol class="equations">'+rows.join('')+'</ol>'+ok('看完啦'))
 }
 function hintFlow(nums,reveal){
@@ -2037,7 +2106,18 @@ function hintFlow(nums,reveal){
  return '<div class="steps">'+out+'</div>'
 }
 $("hint").onclick=()=>{if(!busy)showHint()};
+function hintStatus(r){
+ const used=r.questions[r.index].hinted;
+ $('hint').disabled=!used&&!hintsLeft(r);
+ $('hint').innerHTML=icon('bulb')+(used?'再看提示':'提示 '+hintsLeft(r)+'/3')
+}
 function showHint(reveal=false){
+ if(busy||view!=='game'||!run())return;
+ const round=run(),current=currentQuestion();
+ if(!current.hinted){
+  if(!hintsLeft(round)){toast('本关的 3 次提示已用完');return}
+  modal('使用提示？',sub('本关还可用 '+hintsLeft(round)+' 次。使用后本题不加分，答对仍算连对。')+actions(action('close','自己试试'),action('useHint','查看提示','gold')));return
+ }
  const q=run().questions[run().index],nums=q.nums,[a,b,d]=nums;
  if(q.rule||nums.length===4){
   modal(reveal?'一起算一算':'小提示','<h3>'+taskText(q)+'</h3>'+sub(explanation(q))+(reveal?'<h3>'+answerLine(q)+'</h3>':'')+ok());return
@@ -2065,10 +2145,10 @@ function showHint(reveal=false){
 function help(){
  modal('怎么玩',[
   '<p>点星球进入地点地图，选择一座小岛，再点出发。每个地点首次通关点亮一座灯塔，点亮 12 座就能送飞碟回家。每关 10 题。每完成一颗启航星球的四个地点，就发现一颗新星球。左右滑动切换星域，航行日志可放大拖动。</p><p>每颗星球的三个守护战依次开放。每战 10 题，分别需要首答正确 6、7、8 题。训练场可以单独计时，所有模式共用每日题量。每天签到能领积分。在奖励站用积分换卡，集齐同组 8 张能换火箭尾焰。</p>',
-  '<p>点答案星球，或按数字键 1、2、3 选择左、中、右。需要帮忙时，点小灯泡看提示。</p>',
+  '<p>点答案星球，或按数字键 1、2、3 选择左、中、右。需要帮忙时，点小灯泡看提示。每关可提示 3 题，使用后本题得 0 分，答对仍算连对。守护战有 3 颗心，错一次扣一颗，每连对 3 题恢复一颗。</p>',
   '<p>加减混合有 5 道加法和 5 道减法。连加减要从左往右算，例如 8＋7−3。</p>',
   '<p>20、50、100 以内的基础分依次是 3、5、7 分。加减混合每题加 2 分，连加减每题加 4 分。</p>',
-  '<p>订正得一半积分，向下取整。连对可解锁成就，不额外加分。</p>',
+  '<p>未使用提示时，订正得一半积分，向下取整。连对可解锁成就，不额外加分。</p>',
   '<p>每天的答题上限由家长设置，每次 10 题。闯关和卡背题一起计数。同一天订正同一道题不多扣，零点恢复额度。</p>',
   '<p>星星显示可用积分，点开可以看累计分和明细，点奖杯看成就。回首页后，再选同一范围和题型就能接着答。</p>',ok()
  ].join(''))
@@ -2144,6 +2224,8 @@ function syncBar(){
  $('profile').firstElementChild.style.backgroundPosition=portrait(data.profile?.avatar||0);
  $('profile').lastElementChild.textContent=data.profile?.name||'档案';
  $('total').textContent=data.balance;
+ const pending=data.mistakes.filter(m=>m.hits<2).length;
+ $('notebook').textContent='错题集'+(pending?' · '+pending:'');
  $('points').setAttribute('aria-label','可用积分 '+data.balance+'，查看明细');
  const done=data.dates.includes(localDay());
  $('checkin').classList.toggle('due',!done);
@@ -2381,6 +2463,9 @@ $('contents').addEventListener('click',e=>{
  const [op,p,q]=el.dataset.act.split(':'),n=Number(p);
  wake();
  switch(op){
+  case 'useHint':if(view==='game'&&!busy&&run()&&takeHint(run())){save();hintStatus(run());promptValue(currentQuestion(),run());showHint()}break;
+  case 'mistakes':notebook(n||0);break;
+  case 'practiceError':practiceError(n);break;
   case 'close':close();break;
   case 'logs':logs();break;
   case 'ledger':ledger();break;
@@ -2509,6 +2594,34 @@ function makeupPanel(msg=''){
  modal('补签卡 · '+data.makeupCards+' 张',msg+sub('可用 '+data.balance+' 分 · 每 7 天限兑 1 张，计入每日兑换上限。')+actions(action('askMakeup',err||'30 分兑换 1 张','gold',!!err))+'<h3>选择漏签日期</h3>'+sub('可补过去 7 天，每天用 1 张。计入累计签到和连续签到成就，不补发积分，不改变每日领分进度。')+'<div class="makeDays">'+days+'</div>'+actions(action('calendar','返回签到')))
 }
 
+$('notebook').onclick=()=>notebook();
+function notebook(done=0){
+ const pending=data.mistakes.filter(m=>m.hits<2).length;
+ const list=data.mistakes.map((m,i)=>({m,i})).filter(({m})=>Number(m.hits===2)===done);
+ let html='<div class="tabs">'+action('mistakes:0','待复习 '+pending,done?'':'active')+action('mistakes:1','已掌握 '+(data.mistakes.length-pending),done?'active':'')+'</div>';
+ html+=sub('连续独立答对 2 次就算掌握。复习计入每日题量，不额外加分。');
+ if(!list.length)html+=sub(done?'练会的题会保存在这里。':'没有待复习的题啦！');
+ for(const {m,i} of list)html+='<section class="errorItem"><div><small>'+esc(m.source)+' · 错过 '+m.count+' 次</small><b>'+esc(m.text)+'</b><small>'+(done?esc(m.solution):'上次选了 '+m.wrong+' · 已连对 '+m.hits+'/2')+'</small></div>'+(done?'★':action('practiceError:'+i,'练一练','mint'))+'</section>';
+ modal('我的错题集',html+actions(action('close','返回星球')))
+}
+function practiceError(i){
+ const m=data.mistakes[i];
+ if(!m||m.hits===2)return notebook();
+ if(!canAnswer(data))return modal('今天先休息吧',sub('复习也计入每日题量，错题会为你保留。')+actions(action('mistakes','返回错题集')));
+ modal('再试一次',sub('已连对 '+m.hits+' / 2')+'<h3>'+esc(m.text)+'</h3>'+actions(...shuffle(m.options.slice()).map(v=>action('redo:'+v,String(v),'mint')))+actions(action('mistakes','返回错题集')));
+ for(const btn of $('contents').querySelectorAll('[data-act^="redo:"]'))btn.onclick=e=>{
+  e.stopPropagation();
+  const v=Number(btn.dataset.act.split(':')[1]);
+  if(!retryMistake(data,m,v))return notebook();
+  save();updatePractice();
+  const right=v===m.value;
+  sound(...(right?[523,784]:[330,262]));
+  const next=data.mistakes.findIndex((x,j)=>j!==i&&x.hits<2);
+  modal(!right?'一起看解法':m.hits===2?'★ 已掌握':'答对啦！',sub(esc(m.text))+'<h3>'+esc(m.solution)+'</h3>'+sub(esc(m.tip))+
+   actions(action('mistakes','返回错题集'),next>=0?action('practiceError:'+next,'下一题','gold'):m.hits<2?action('practiceError:'+i,'再练一次','mint'):''))
+ }
+}
+
 // Only a local file crosses origins. Never put a child's save in a link.
 const previousSave=saveKey+'-preimport';
 function checkBackup(raw){
@@ -2534,6 +2647,8 @@ function checkBackup(raw){
  requireValid(ids(s.collection,cards.length)&&new Set(s.collection).size===s.collection.length&&ids(s.stamps,cards.length)&&s.stamps.every(i=>s.collection.includes(i))&&ids(s.awards,badges.length)&&ids([s.trail],trails.length)&&Array.isArray(s.unlockedTrails));
  requireValid([s.dates,s.madeUp].every(a=>Array.isArray(a)&&a.every(date))&&(!s.lastPurchase||date(s.lastPurchase)));
  requireValid([s.usage,s.redemptions].every(o=>map(o,(k,v)=>date(k)&&int(v)))&&map(s.storyProgress,(k,v)=>ids([Number(k)],cards.length)&&ids(v.miss,103)));
+ requireValid(Object.values(s.runs).every(r=>r.hp==null||int(r.hp)&&r.hp>=1&&r.hp<=3));
+ requireValid(s.mistakes==null||Array.isArray(s.mistakes)&&s.mistakes.length<=500&&s.mistakes.every(m=>m&&[m.text,m.tip,m.solution,m.source].every(v=>typeof v==='string')&&ids([m.value,m.wrong],103)&&ids(m.options,103)&&m.options.includes(m.value)&&int(m.count)&&ids([m.hits],3)));
  const p=s.settings;
  requireValid(dict(p)&&typeof p.wish==='string'&&int(p.cost)&&[p.limit,p.practiceLimit].every(Number.isInteger));
  requireValid(!s.profile||(typeof s.profile.name==='string'&&int(s.profile.age)&&ids([s.profile.avatar],4)));
@@ -2664,10 +2779,10 @@ function guardianMenu(){
   const id=p*3+k,won=data.victories.includes(id),open=bossOpen(data,id),r=data.runs[starKey(id)];
   return '<section class="beastTile '+(open?'':'sealed')+'">'+beastImg(id)+'<h3>'+beasts[id]+'</h3><b>'+need[k]+' / 10 题首答正确</b><small>'+(won?'已救出 · '+['纪念章','星翼贴纸','守护勋章'][k]:'首次通过 +'+bounty[k]+' 分')+'</small>'+action('fight:'+id,open?(r?'继续 '+r.index+'/10':won?'再挑战':'开始守护'):k?'先过第 '+k+' 战':'还差 '+(4-lit)+' 站',won?'mint':'gold',!open)+'</section>'
  }).join('');
- modal(worlds[p].name+' · 守护战',sub(lit<4?'先点亮本星球的 4 座灯塔，再依次救出守护兽。':'星云困住了守护兽。每战 10 题，混合本站四种题型，订正也能继续。')+'<div class="beastGrid">'+cells+'</div>'+actions(action('tribute','守护纪念册'),action('close','回到星球')),true)
+ modal(worlds[p].name+' · 守护战',sub(lit<4?'先点亮本星球的 4 座灯塔，再依次救出守护兽。':'每战 3 颗心，每答错一次扣 1 颗，连对 3 题恢复 1 颗。心用完就要重新挑战。')+'<div class="beastGrid">'+cells+'</div>'+actions(action('tribute','守护纪念册'),action('close','回到星球')),true)
 }
 function renderGuardian(r){
- $('guardian').innerHTML=beastImg(boss)+'<div><strong>'+beasts[boss]+'</strong><progress max="'+need[boss%3]+'" value="'+r.first+'"></progress><small>净化星云 · 首答正确 '+r.first+' / '+need[boss%3]+'</small></div>'
+ $('guardian').innerHTML=beastImg(boss)+'<div><strong>'+beasts[boss]+'</strong> <b class="hearts" aria-label="生命值 '+r.hp+'">'+'♥'.repeat(r.hp)+'♡'.repeat(3-r.hp)+'</b><progress max="'+need[boss%3]+'" value="'+r.first+'"></progress><small>净化星云 · 首答正确 '+r.first+' / '+need[boss%3]+'</small></div>'
 }
 let shot;
 function beam(r,right){
@@ -2769,7 +2884,7 @@ function trialPick(a,q,v){
  a.total++;
  const right=v===q.answer;
  if(right){a.hits++;a.row++;a.peak=Math.max(a.peak,a.row);sound(659,988)}
- else{a.row=0;a.errors.push(answerLine(q));sound(294,220)}
+ else{remember(data,q,'训练场',v);a.row=0;a.errors.push(answerLine(q));sound(294,220)}
  $('raceFeedback').textContent=right?'答对了！':answerLine(q);
  if(a.mode===2&&right){data.growth.rocks++;const box=$('runner').getBoundingClientRect();party(box.x+box.width/2,box.y+box.height/2,22)}
  save();
